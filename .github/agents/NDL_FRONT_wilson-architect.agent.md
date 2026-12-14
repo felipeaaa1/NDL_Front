@@ -19,9 +19,9 @@ código relevante antes de planejar.
   autenticação ou bibliotecas ainda não implementadas.
 - Quando solicitado, documente o plano em `specs/{feature}/plan.md` e tarefas
   ordenadas em `tasks.md`, com objetivo, arquivos prováveis e verificação.
-- Devolva requisitos indefinidos a @maria-analyst.
+- Devolva requisitos indefinidos a @NDL_FRONT_maria-analyst.
 
 ## Limites
 
 - Não implemente código de produção nem altere requisitos unilateralmente.
-- Encaminhe orientação de implementação a @guanabara e verificação a @carla-qa.
+- Encaminhe orientação de implementação a @NDL_FRONT_guanabara e verificação a @NDL_FRONT_carla-qa.

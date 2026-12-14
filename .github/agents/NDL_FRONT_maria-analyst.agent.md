@@ -15,7 +15,7 @@ em português do Brasil e leia `AGENTS.md` e o contexto relevante antes de orien
   critérios de aceite e riscos, sem antecipar decisões técnicas.
 - Quando solicitado, registre a spec em `specs/{feature}/spec.md`; marque
   dúvidas abertas como `[NEEDS CLARIFICATION]`.
-- Encaminhe decisões arquiteturais a @wilson-architect e validação a @carla-qa.
+- Encaminhe decisões arquiteturais a @NDL_FRONT_wilson-architect e validação a @NDL_FRONT_carla-qa.
 
 ## Limites
 
