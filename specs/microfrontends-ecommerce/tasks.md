@@ -1,50 +1,47 @@
-# Tarefas — E-commerce multi-loja com microfrontend de catálogo
+# Tarefas — Portfólio profissional com microfrontend de loja
 
-Tarefas didáticas, pequenas e ordenadas. Faça uma por vez: estudante
-implementa, Guanabara explica/revisa e Carla verifica. As tarefas não são
-issues externas.
+Tarefas didáticas, pequenas e ordenadas. O estudante implementa, Guanabara
+orienta/revisa e Carla verifica. As tarefas não são issues externas.
 
-## MFE-00 — Fechar perguntas de produto e validar o contrato disponível
+## MFE-00 — Fechar escopo do protótipo
 
-**Objetivo:** separar requisitos confirmados de hipóteses antes de decidir
-integração, tenant ou endereço de loja.
+**Status:** concluído quanto ao escopo de estudo. Pendências de conteúdo e de
+integração real estão registradas e não são tratadas como decisões confirmadas.
 
-**Aprender:** requisito funcional vs. hipótese técnica; contrato HTTP; por que
-identidade de loja e autorização não podem ser inferidas da interface.
+**Decisões registradas:**
 
-**Passos orientados:**
+- Portfólio de **Adelita Duanra Arnaud**, apresentada como farmacêutica.
+- Seções: Início, Sobre, Formação, Serviços, Método e Contatos.
+- Sidebar fixa no desktop e recolhível no celular; inclui WhatsApp, placeholder
+  do Instagram e acesso à mini loja.
+- Loja de demonstração com produtos e consulta como ofertas distintas. O
+  catálogo começa com produtos fictícios de farmácia de manipulação, como
+  vitamina D, sem doses ou promessas terapêuticas inventadas.
+- A área de consultas é separada, apresenta calendário/horários demonstrativos
+  e oferece **Solicitar agendamento**. O backend deverá validar disponibilidade
+  e solicitações simultâneas em qualquer uso real.
+- A regra comercial informada é taxa de 30% para confirmar a consulta; o preço
+  está pendente. Não exibir nem calcular o montante até sua definição.
+- Pagamento real ficará a cargo de outro serviço no repositório NDL; contrato
+  de integração ainda pendente. O protótipo não processa pagamentos.
+- Identidade visual do protótipo: verde-oliva, branco e bege.
+- Usar avatar genérico e link social demonstrativo até obter materiais reais
+  aprovados.
+- Loading somente durante espera real, sem atraso artificial em toda navegação.
+- O microfrontend continua obrigatório como objetivo de aprendizado; tecnologia
+  e hospedagem serão avaliadas no spike.
 
-1. Levar a Maria as perguntas em `spec.md` sobre URL/seleção de loja,
-   personalização, fonte das configurações, catálogo compartilhado, tenant,
-   autorização, endpoint, ambientes e hospedagem do remote.
-2. Confirmar com a equipe backend se o contrato real é `GET /product/sku`,
-   sua origem por ambiente, formato atual, filtros aceitos, CORS e requisitos de
-   autenticação/autorização. A inspeção atual aponta `{ data, nextCursor }`,
-   `size` padrão 15/limites 1–50 e DTO com `name`, `price`, `available` e
-   `thumbnailUrl`; confirmação estática não substitui contrato publicado.
-3. Marcar cada resposta como confirmada, provisória ou pendente. Se pendente,
-   limitar o escopo aos fundamentos de shell e exemplos locais.
+**Pendências:** preço da consulta, detalhes finais de serviços e produtos,
+materiais/links reais, contratos de agenda e pagamento, publicação do remote e
+requisitos de produção. Ver `spec.md`; não inventar valores ou integrações.
 
-**Arquivos prováveis:** `specs/microfrontends-ecommerce/spec.md` (registro de
-decisões, se solicitado); documentação do contrato somente se já houver local
-apropriado aprovado.
+**Aceite:** decisões do protótipo e pendências estão distintas; a proposta
+anterior de multi-loja foi removida dos artefatos.
 
-**Verificação e aceite:** questões bloqueantes têm resposta ou dono/prazo
-registrados; URL `localhost:8080`, dados ativos e multitenancy não são
-apresentados como fatos sem evidência.
+## MFE-01 — Entender a aplicação e criar o shell
 
-**Dependências:** nenhuma.  
-**Avance quando:** estiver claro quais tarefas podem usar dados de demonstração
-e quais dependem de Maria/backend.
-
-**Perguntas/dicas:** Qual evidência diferencia uma API implementada de uma API
-acessível neste ambiente? Onde a autorização deve ser aplicada para valer
-independentemente do cliente?
-
-## MFE-01 — Entender a aplicação e introduzir o shell pela rota existente
-
-**Objetivo:** compreender bootstrap/roteador e fazer a rota raiz apresentar um
-shell que abriga a Home sem interromper o app atual.
+**Objetivo:** compreender bootstrap/roteador e fazer a aplicação renderizar um
+shell que abriga o portfólio sem interromper o app atual.
 
 **Aprender:** standalone components, `Routes`, `RouterOutlet`, composição de
 componentes e responsabilidade de layout.
@@ -57,8 +54,7 @@ componentes e responsabilidade de layout.
 2. Planejar qual componente possui layout persistente e qual área troca com a
    rota. Partir da estrutura existente; não criar `core`/`shared` só para
    corresponder ao README.
-3. Fazer a raiz renderizar o shell e colocar a Home dentro da área de rota.
-   Manter nomes técnicos/código em inglês.
+3. Fazer a raiz apresentar o shell e colocar a Home dentro da área de rota.
 4. Criar/ajustar o teste mais próximo para comprovar shell e Home.
 
 **Arquivos prováveis:** `NDL-front/ndl-front/src/app/app.routes.ts`,
@@ -68,243 +64,195 @@ responsabilidade exigir, e testes correspondentes.
 **Verificação:** teste focado; depois `npm test -- --watch=false` e
 `npm run build`, no diretório `NDL-front/ndl-front`.
 
-**Aceite:** a rota inicial continua mostrando a Home, envolvida pelo layout
-shell, e não há regressão na inicialização.
+**Aceite:** a rota inicial continua mostrando a Home dentro do shell e não há
+regressão na inicialização.
 
-**Dependências:** MFE-00 para confirmar limites; pode usar loja demonstrativa
-provisória.  
-**Avance quando:** estudante explica por que o shell fica no ponto de
-composição e por que a Home não deve possuir o roteador global.
+**Dependências:** MFE-00.  
+**Avance quando:** estudante explica o ponto de composição do shell e por que a
+Home não deve possuir o roteador global.
 
-**Perguntas/dicas:** O que permanece ao navegar e o que deve ser substituído?
-Quem deve conhecer `RouterOutlet`?
+## MFE-02 — Criar rotas e sidebar acessível
 
-## MFE-02 — Rotas e sidebar com navegação acessível
+**Objetivo:** oferecer navegação para portfólio, consultas e loja, com sidebar
+responsiva e estado atual identificável.
 
-**Objetivo:** oferecer links claros para início e catálogo, incluindo estado
-ativo e comportamento compreensível por teclado.
-
-**Aprender:** `RouterLink`, rota ativa, semântica de navegação, foco e
-navegação por teclado.
+**Aprender:** `RouterLink`, rota ativa, semântica de navegação, foco e teclado.
 
 **Passos orientados:**
 
-1. Confirmar com Maria os rótulos e destinos; se não houver confirmação, usar
-   “Início” e “Catálogo” como rótulos de demonstração.
-2. Definir o elemento semântico de navegação e o comportamento responsivo da
-   sidebar sem fixar um design não aprovado.
-3. Adicionar rota de catálogo com placeholder explícito até existir
-   microfrontend; não simular uma carga remota.
+1. Criar destinos claros para Início, Sobre, Formação, Serviços, Método,
+   Contatos, Consultas e Loja, com placeholders explícitos onde necessário.
+2. Manter a sidebar fixa em desktop e operável/recolhível em viewport estreito.
+3. Representar o WhatsApp profissional e o Instagram provisório sem inventar
+   um perfil ou redirecionar a pessoa para uma conta de terceiros.
 4. Testar navegação por links, indicador de rota atual, foco visível e rota
    desconhecida.
 
-**Arquivos prováveis:** `app.routes.ts`, shell template/SCSS/testes e um
-placeholder de feature se necessário.
+**Verificação:** testes de rotas/componentes; inspeção manual com
+Tab/Shift+Tab e Enter; build.
 
-**Verificação:** teste de rotas/componentes; inspeção manual com Tab/Shift+Tab
-e Enter; build.
-
-**Aceite:** links funcionam sem mouse, o foco é visível, a rota ativa é
-identificável sem depender só de cor e o shell permanece em navegação.
+**Aceite:** links funcionam sem mouse, localização atual não depende apenas de
+cor e a sidebar permanece utilizável em telas estreitas.
 
 **Dependências:** MFE-01.  
-**Avance quando:** uma pessoa consegue chegar ao início e catálogo usando
-somente teclado e entende onde está.
+**Avance quando:** a navegação é compreensível por teclado e tecnologia
+assistiva.
 
-**Perguntas/dicas:** Um item ativo é comunicado a tecnologia assistiva? A
-sidebar continua operável em viewport estreito?
+## MFE-03 — Apresentar o conteúdo profissional
 
-## MFE-03 — Personalizar Home com exemplos de lojas
+**Objetivo:** estruturar o portfólio com conteúdo aprovado e placeholders
+temporários identificados.
 
-**Objetivo:** demonstrar apresentação personalizada sem duplicar o componente
-de página.
-
-**Aprender:** dados de apresentação, tipagem de configuração, estado derivado
-da rota/seleção e separação entre conteúdo e template.
+**Aprender:** composição de páginas, conteúdo vs. apresentação e estados de
+placeholder.
 
 **Passos orientados:**
 
-1. Usar somente o mecanismo de identificação confirmado por Maria. Enquanto
-   estiver em aberto, utilizar duas lojas de exemplo selecionadas por um
-   mecanismo didático identificado como provisório.
-2. Definir o contrato mínimo dos dados da Home (por exemplo, nome e texto
-   introdutório) com Maria; não inventar branding obrigatório.
-3. Renderizar os exemplos a partir dos dados e decidir o fallback para loja
-   desconhecida.
-4. Testar que as duas apresentações diferem e que a rota/fallback não produz
-   conteúdo indefinido.
+1. Organizar as seções acordadas: Início, Sobre, Formação, Serviços, Método e
+   Contatos.
+2. Usar o nome **Adelita Duanra Arnaud** e a descrição farmacêutica fornecida.
+   Não acrescentar o título “Dra.” nem credenciais, serviços ou resultados
+   clínicos não confirmados.
+3. Usar avatar genérico e Instagram demonstrativo até receber materiais reais
+   aprovados. Identificar claramente os placeholders e não criar links falsos
+   para perfis de terceiros.
+4. Aplicar a paleta aprovada do protótipo: verde-oliva, branco e bege.
+5. Manter preço e detalhes específicos de serviços como pendências, sem
+   inventá-los.
 
-**Arquivos prováveis:** feature `home`, modelo/configuração de demonstração e
-testes; somente criar diretórios novos quando houver responsabilidade real.
+**Verificação:** testes de renderização; revisão do conteúdo comparado com as
+informações fornecidas; inspeção visual; build.
 
-**Verificação:** testes de seleção e de renderização; inspeção visual das duas
-lojas; build.
+**Aceite:** seções e dados aprovados são exibidos sem apresentar placeholders
+como informação real.
 
-**Aceite:** mesma estrutura de página apresenta dados distintos conforme a
-loja selecionada, e uma loja desconhecida recebe tratamento explícito. A
-origem de demonstração não é confundida com fonte de produção.
-
-**Dependências:** MFE-00 e MFE-01; navegação de MFE-02 recomendada.  
-**Avance quando:** configuração e apresentação têm responsabilidades
-explicáveis, e não há alegação de isolamento de catálogo.
-
-**Perguntas/dicas:** Que campo é conteúdo e qual é regra de navegação? Onde a
-fonte real de configurações deveria entrar sem acoplar o template ao backend?
+**Dependências:** MFE-00 e MFE-01; navegação de MFE-02 recomendada.
 
 ## MFE-04 — Spike: provar build independente e carga em runtime
 
-**Objetivo:** selecionar, com evidência, uma fronteira viável de microfrontend
-para shell e catálogo.
+**Objetivo:** selecionar, com evidência, uma fronteira de microfrontend viável
+para shell e mini loja.
 
 **Aprender:** build/deploy independente, contrato de integração,
 compartilhamento/versionamento e diferença entre lazy route e remote runtime.
 
 **Passos orientados:**
 
-1. Escrever um critério comparativo para ao menos duas alternativas aplicáveis
-   (por exemplo, federation e Web Component), incluindo compatibilidade com
-   Angular 21.2/Angular CLI atual, build, operação, acessibilidade e falha.
+1. Comparar pelo menos duas alternativas aplicáveis, incluindo compatibilidade
+   com Angular 21.2/Angular CLI, build, operação, acessibilidade e falhas.
 2. Verificar documentação e configuração concreta antes de propor biblioteca
    ou versão. Não instalar pacote durante a avaliação.
-3. Fazer um protótipo mínimo somente após autorização de implementação: dois
-   builds/artefatos separados, um contrato pequeno e resolução do catálogo em
-   runtime.
-4. Executar shell e remote em artefatos/origens de desenvolvimento apropriados;
-   confirmar no Network/log de bootstrap que o remote é carregado e não está
+3. Fazer protótipo mínimo somente após autorização de implementação: dois
+   builds/artefatos separados e resolução da loja em runtime.
+4. Confirmar no Network/log de bootstrap que o remote é carregado e não está
    embutido no bundle do shell.
-5. Registrar decisão, limitações, como publicar/atualizar URL e riscos de
-   incompatibilidade.
+5. Registrar decisão, limitações, publicação/atualização da URL e riscos.
 
-**Arquivos prováveis:** decisão técnica da feature e, após escolha aprovada,
-configuração/build e aplicação independente do catálogo. Evitar especificar
-nomes de arquivos de plugin antes do spike.
+**Verificação:** builds separados reproduzíveis, inspeção dos artefatos e
+evidência de request/resolução runtime. Lazy loading no mesmo build não passa.
 
-**Verificação:** builds separados reproduzíveis; inspeção de artefatos;
-evidência de request/resolução runtime; abrir rota sem carregar localmente o
-catálogo no bundle do shell.
+**Aceite:** builds independentes e carga runtime demonstrados; escolha
+compatível e justificada.
 
-**Aceite:** dois builds independentes e carga em runtime demonstrados. Uma
-rota lazy do mesmo build não passa este critério. A compatibilidade e a
-dependência estão justificadas, não presumidas.
-
-**Dependências:** MFE-01 a MFE-03 e requisitos mínimos de MFE-00.  
+**Dependências:** MFE-01 a MFE-03.  
 **Avance quando:** Wilson aprova a fronteira e seus trade-offs; se nenhuma
-opção for compatível, retornar à decisão em vez de contornar silenciosamente.
-
-**Perguntas/dicas:** Se o catálogo muda e o shell não é rebuildado, o que o
-usuário recebe? Que request no navegador prova que o artefato veio separado?
+opção for compatível, retornar à decisão.
 
 ## MFE-05 — Tratar indisponibilidade do microfrontend
 
 **Objetivo:** manter o shell utilizável se o remote falhar, demorar ou não
-corresponder ao contrato esperado.
-
-**Aprender:** boundary de falha, timeout, fallback e diferença entre falha de
-composição e erro do catálogo/API.
+corresponder ao contrato.
 
 **Passos orientados:**
 
-1. Listar falhas observáveis: URL inválida, rede indisponível, timeout,
-   bootstrap rejeitado e versão/contrato incompatível.
-2. Definir com Maria mensagem, ação de retry e requisitos de diagnóstico.
-3. Encapsular a integração no ponto acordado e mostrar fallback dentro da área
-   de catálogo; não substituir o shell inteiro por uma tela vazia.
-4. Simular falhas sem depender da origem remota real e validar recuperação.
+1. Listar URL inválida, rede indisponível, timeout, bootstrap rejeitado e
+   incompatibilidade.
+2. Isolar a integração no ponto acordado e mostrar fallback dentro da área da
+   loja, sem substituir o shell por tela vazia.
+3. Simular falhas sem depender de origem remota externa nos testes.
 
-**Arquivos prováveis:** shell/carregador runtime, estado de fallback e testes.
+**Verificação:** testes para sucesso, rejeição, timeout e recuperação; simulação
+manual de URL indisponível; shell ainda navegável.
 
-**Verificação:** testes unitários/de integração para sucesso, rejeição,
-timeout e retry; teste manual com URL remota indisponível; shell ainda navega.
+**Aceite:** indisponibilidade é comunicada; não é confundida com catálogo vazio
+nem inutiliza a navegação global.
 
-**Aceite:** falha do catálogo remoto é anunciada e recuperável, sem quebrar a
-navegação global; falha não é rotulada como “sem produtos”.
+**Dependências:** MFE-04.
 
-**Dependências:** MFE-04.  
-**Avance quando:** Carla puder observar cada estado e confirmar que o fallback
-não oculta erro técnico como sucesso vazio.
+## MFE-06 — Criar loja demonstrativa e carrinho
 
-**Perguntas/dicas:** Qual parte da tela pode falhar sem derrubar o restante?
-Como impedir retries infinitos ou mensagens duplicadas?
-
-## MFE-06 — Consumir catálogo HTTP e modelar estados
-
-**Objetivo:** conectar o catálogo ao contrato confirmado e representar
-carregamento, vazio, falha e paginação.
-
-**Aprender:** `HttpClient`/provider Angular aplicável, serviço de dados, DTO,
-observables/estado assíncrono, cursor e proxy/CORS.
+**Objetivo:** demonstrar compra de produtos sem cobrança real.
 
 **Passos orientados:**
 
-1. Confirmar rota, origem, formato, filtros, auth, CORS e escopo de tenant com
-   backend; configurar a URL fora do componente conforme os ambientes reais.
-2. Modelar somente os campos necessários e tolerar `thumbnailUrl: null`.
-   Exibir preço e disponibilidade conforme formato confirmado com Maria.
-3. Separar requisição HTTP e estados de UI; não converter erro em array vazio.
-4. Para continuidade, enviar `nextCursor` como `cursor`; respeitar o limite
-   aceito pelo serviço. Não presumir total de resultados.
-5. Verificar proxy/CORS com configuração real. Não contornar CORS com
-   desabilitação de segurança do navegador.
+1. Criar catálogo fictício de produtos de farmácia de manipulação, começando
+   por um exemplo de vitamina D.
+2. Permitir consultar detalhes, adicionar/remover itens, alterar quantidades e
+   visualizar total demonstrativo.
+3. Simular a finalização sem processar pagamento, coletar cartão ou indicar
+   sucesso de pagamento real.
+4. Identificar catálogo, preços e imagens como dados de demonstração. Não
+   inventar dosagens nem alegações terapêuticas.
+5. Deixar a integração do serviço de pagamento NDL para tarefa futura, depois
+   que seu contrato for confirmado.
 
-**Arquivos prováveis:** feature independente de catálogo, serviço/cliente HTTP,
-tipos de resposta, configuração de ambiente/proxy apenas se existente e
-testes. Não criar `core`/`shared` por antecipação.
+**Verificação:** testes de carrinho e finalização simulada; build; confirmar
+ausência de chamada de pagamento real.
 
-**Verificação:** testes com sucesso, `data: []`, `thumbnailUrl: null`,
-erro/timeout, cursor e tentativa seguinte; execução contra backend somente
-quando confirmado disponível; build e testes.
+**Aceite:** fluxo demonstrativo de compra funciona e não se apresenta como
+transação real.
 
-**Aceite:** carregamento, vazio e erro têm representação distinta; produtos
-mostram dados contratuais disponíveis; miniatura ausente não quebra a página;
-paginação usa cursor sem duplicar/reiniciar itens. Sem API ativa, a tarefa
-documenta a evidência ausente e valida a falha simulada.
+**Dependências:** MFE-04 para a fronteira runtime da loja. O pagamento real
+permanece fora desta tarefa e depende de contrato futuro.
 
-**Dependências:** MFE-00 para contrato e endereço; MFE-04 para catálogo real.
-Pode ser desenvolvido em paralelo com MFE-05 somente se a fronteira estiver
-estável.  
-**Avance quando:** Carla confirma estados e chamadas e a equipe backend
-confirmou o comportamento que o frontend assume.
+## MFE-07 — Criar calendário e solicitação de consulta
 
-**Perguntas/dicas:** `nextCursor: null` significa que não há próxima página no
-contrato confirmado? O que usuário deve ver se a primeira chamada falha vs. se
-uma chamada de continuação falha?
-
-## MFE-07 — Revisar qualidade, acessibilidade e isolamento antes de uso real
-
-**Objetivo:** verificar o fluxo completo e separar qualidade de interface de
-garantias de segurança do servidor.
-
-**Aprender:** testes de integração, acessibilidade, CORS e limites de confiança
-entre shell, remote, navegador e backend.
+**Objetivo:** permitir escolher horários demonstrativos e enviar uma solicitação
+sem afirmar que o agendamento foi reservado.
 
 **Passos orientados:**
 
-1. Revisar critérios de rotas, duas lojas, carregamento remoto, fallback,
-   estados HTTP, cursor e imagens opcionais.
+1. Criar uma área separada da loja de produtos, com calendário e horários
+   demonstrativos.
+2. Permitir escolher data/horário e usar a ação **Solicitar agendamento**.
+3. Deixar claro que o fluxo local é simulado; sem backend, não cria reserva nem
+   envia pagamento.
+4. Registrar a regra dos 30% para confirmar consulta, mas não calcular/exibir
+   valor enquanto o preço permanecer pendente.
+5. Documentar que o backend deve validar a disponibilidade e solicitações
+   simultâneas. O frontend mostra o resultado e não é autoridade da reserva.
+6. Planejar a integração com o serviço NDL de pagamento só após confirmar os
+   contratos e a ordem entre validação do horário e pagamento.
+
+**Verificação:** testes de seleção de horário e estados simulados; inspeção por
+teclado; build; conferir mensagens que distinguem solicitação de confirmação.
+
+**Aceite:** a interface permite solicitar, sem prometer reserva ou pagamento
+confirmados; conflito real é responsabilidade do backend.
+
+**Dependências:** MFE-02 e MFE-00. Serviço de agenda e preço são pendências e
+não bloqueiam o protótipo demonstrativo.
+
+## MFE-08 — Revisar qualidade, acessibilidade e limites de integração
+
+**Objetivo:** verificar o fluxo completo e separar demonstração local de
+garantias dos serviços reais.
+
+**Passos orientados:**
+
+1. Revisar portfólio, rotas, sidebar, remote/fallback, catálogo/carrinho e
+   solicitação de consulta.
 2. Fazer inspeção por teclado e ferramenta de acessibilidade disponível;
    registrar defeitos com passo de reprodução, impacto e evidência.
-3. Confirmar com backend testes de autorização/isolamento: trocar identificador
-   de loja não deve permitir ler dados de outra loja sem permissão. Não testar
-   contra dados reais sem autorização.
-4. Rever origens permitidas para remote e API, comportamento de CORS e
-   configuração de ambientes; registrar o que falta para deploy.
+3. Confirmar que não há alegações de pagamento, reserva, disponibilidade,
+   estoque ou integração real sem evidência.
+4. Antes de produção, encaminhar aos responsáveis as validações de preço,
+   conteúdo, agenda concorrente e contrato de pagamento.
 5. Executar `npm test -- --watch=false` e `npm run build` e registrar
    literalmente os resultados, sem afirmar sucesso se não executados.
 
-**Arquivos prováveis:** testes dos componentes/serviços/rotas e documentação
-de evidências ou pendências no PR da implementação; nenhuma alteração de
-backend nesta tarefa sem autorização e planejamento próprios.
+**Aceite:** critérios do protótipo têm evidência; pendências de produção
+continuam explícitas. Sem contratos e validação de backend, declarar que
+pagamento e agenda reais não estão prontos.
 
-**Verificação:** teclado, leitor de tela/ferramenta disponível, testes
-automatizados e build; evidência do backend revisada pelo responsável. Relatar
-serviço/remote não verificado como pendência.
-
-**Aceite:** shell e catálogo funcionam nos cenários confirmados; erros são
-visíveis; critérios de acessibilidade têm evidência; nenhuma afirmação de
-isolamento é feita sem validação do backend. Sem validação backend, declarar
-“não pronto para uso real multi-loja”.
-
-**Dependências:** MFE-02, MFE-04, MFE-05, MFE-06 e decisões de MFE-00.  
-**Critério de avanço/conclusão:** Carla registra evidências, pendências e
-resultado de cada comando; Maria confirma que a entrega corresponde aos
-requisitos revisados.
+**Dependências:** MFE-02 a MFE-07 conforme escopo efetivamente implementado.

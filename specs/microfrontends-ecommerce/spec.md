@@ -1,208 +1,217 @@
-# Especificação — E-commerce multi-loja com microfrontend de catálogo
+# Especificação — Portfólio profissional com microfrontend de loja
 
 ## Status e propósito
 
-**Status:** proposta de estudo; requisitos e decisões abertas abaixo precisam
-ser confirmados por Maria antes de virarem compromissos de implementação.
+**Status:** escopo do protótipo de estudo esclarecido com Maria. Pendências
+comerciais e integrações reais estão identificadas abaixo e não devem ser
+inventadas durante a implementação. O estudante implementa; os agentes apoiam
+com orientação, arquitetura e revisão.
 
-Esta trilha orienta o estudante a evoluir a aplicação Angular existente para
-uma experiência de e-commerce configurável por loja, com um shell e um
-microfrontend de catálogo carregado em runtime. O objetivo é aprender por
-etapas pequenas: o estudante implementa, recebe orientação e revisão, e não
-recebe uma solução completa pronta.
+Esta trilha evolui a aplicação Angular existente para um portfólio profissional
+com uma mini loja independente carregada em runtime. A loja demonstra compra de
+produtos e há uma área separada para solicitar consultas farmacêuticas. O
+microfrontend continua sendo um objetivo de aprendizado; a tecnologia ainda
+não foi escolhida.
 
 ## Contexto verificado
 
-- O repositório Angular fica em `NDL-front/ndl-front/`. A aplicação tem uma
-  rota inicial que renderiza `features/home`; `app.config.ts` registra o
-  roteador. A Home atual é mínima.
-- O código inspecionado tem `features`, mas ainda não tem diretórios `core` ou
-  `shared`. O README os propõe como estrutura, não como estrutura já existente.
-- A aplicação declara Angular 21.2, TypeScript 5.9, SCSS e Vitest no
-  `package.json`. Ainda não há implementação nem ferramenta de microfrontend
-  identificada. Compatibilidade de qualquer alternativa precisa ser avaliada
-  antes de escolher biblioteca ou versão.
-- No backend vizinho, `ProductSkuController` declara `GET /product/sku`,
-  `cursor` opcional e `size` com padrão 15 e limites 1–50. O formatter monta
-  `{ data, nextCursor }`; o DTO inclui `name`, `price`, `available` e
-  `thumbnailUrl`, entre outros campos. Há teste de persistência que espera
-  `thumbnailUrl` nulo.
-- Essa leitura estática não confirma que o backend esteja rodando, que
-  `localhost:8080` esteja disponível, que existam dados, qual seja a política de
-  CORS/autorização, nem que haja suporte a tenant/loja no endpoint. Uma busca
-  no código Java por termos de tenant/loja não encontrou evidência; isso não
-  prova ausência em todo o sistema.
+- A aplicação Angular está em `NDL-front/ndl-front/`, usa Angular 21.2,
+  TypeScript 5.9, SCSS e Vitest. A rota raiz ainda renderiza a Home mínima; não
+  há configuração de microfrontend identificada.
+- O material profissional fornecido pelo usuário identifica **Adelita Duanra
+  Arnaud**, farmacêutica, CRF-CE 4228, com formação em Ciências Farmacêuticas e
+  mestrado em Imunologia Básica e Aplicada. A profissional atende em Fortaleza
+  e também remotamente. Esses dados foram fornecidos para orientar o protótipo
+  e devem ser aprovados pela profissional antes de publicação.
+- A aplicação do portfólio não processará pagamentos. O usuário informou que
+  o pagamento será tratado por outro serviço no repositório NDL; contrato,
+  disponibilidade e integração desse serviço ainda não foram verificados.
+- Não existe serviço de agenda confirmado. Os horários do protótipo serão
+  demonstrativos; disponibilidade e conflito de solicitações precisam ser
+  validados por um backend antes de um agendamento real.
 
 ## Objetivo
 
-Construir, de forma incremental, uma aplicação em que:
+Construir, de forma incremental, uma experiência em que:
 
-1. Um **shell** apresenta navegação e uma página inicial personalizada para a
-   loja selecionada.
-2. A navegação disponibiliza o catálogo como uma parte separada, carregada em
-   runtime e produzida por build independente do shell.
-3. O catálogo pode consultar o contrato do NDL, exibir produtos e representar
-   claramente carregamento, lista vazia e falha.
-4. As decisões e limitações sobre seleção de loja, entrega do remote e
-   isolamento de dados ficam explícitas e verificáveis.
+1. Um shell apresenta o portfólio de Adelita Duanra Arnaud e navegação acessível.
+2. Uma mini loja de produtos e suas funcionalidades de compra é produzida em
+   build independente e carregada pelo shell em runtime.
+3. Uma área separada permite escolher uma data/horário demonstrativo e
+   **solicitar** uma consulta, sem afirmar que o agendamento foi confirmado.
+4. Limites entre protótipo, backend de agenda e serviço externo de pagamento
+   são visíveis e não apresentados como integrações já existentes.
 
-## Escopo proposto
+## Escopo do protótipo
 
-- Aprender o fluxo atual de uma aplicação Angular standalone: bootstrap,
-  componente, template, configuração de rotas e testes.
-- Evoluir a rota inicial para um shell com navegação acessível e rotas claras
-  para início e catálogo.
-- Demonstrar personalização com pelo menos duas configurações de loja de
-  exemplo. A origem dessas configurações não está definida; exemplos locais
-  servem apenas para estudo até Maria confirmar a fonte real.
-- Avaliar, sem assumir dependências, uma fronteira de microfrontend que permita
-  builds independentes e carregamento em runtime.
-- Integrar o catálogo ao endpoint e contrato confirmados, preservando a
-  paginação por cursor.
-- Verificar estados de falha, acessibilidade, compatibilidade e limites de
-  segurança antes de considerar qualquer uso real.
+### Portfólio
 
-## Fora de escopo nesta trilha
+- Apresentar as seções **Início**, **Sobre**, **Formação**, **Serviços**,
+  **Método** e **Contatos**.
+- Usar o nome público **Adelita Duanra Arnaud** e apresentá-la como
+  farmacêutica. Não usar o título “Dra.” nem credenciais adicionais sem
+  confirmação explícita.
+- O conteúdo de apresentação pode resumir a formação e a atuação descritas no
+  material fornecido; não inventar serviços, resultados clínicos ou
+  qualificações.
+- A identidade visual proposta e aprovada para o protótipo usa verde-oliva,
+  branco e bege, com estilo moderno, elegante e acolhedor.
+- Usar um avatar genérico temporário. O WhatsApp informado no material pode ser
+  usado como contato profissional após confirmação para publicação. O Instagram
+  fica como placeholder demonstrativo, sem encaminhar para perfil de terceiros.
 
-- Checkout, pagamentos, carrinho, inventário, gestão de lojas ou administração
-  de conteúdo, a menos que Maria os acrescente como requisitos.
-- Criar autenticação, autorização ou identidade de loja no frontend por
-  suposição.
-- Declarar que uma rota, configuração de UI ou filtro no navegador isola dados
-  de lojas. Isolamento precisa ser imposto e testado no backend.
-- Escolher de antemão Module Federation, Web Components, iframe, biblioteca,
-  versão, hospedagem ou protocolo de publicação.
-- Alterar o backend como se o endpoint suportasse tenancy. Mudanças necessárias
-  no contrato ou no isolamento são dependências a discutir com Maria e com a
-  equipe responsável pelo backend.
+### Loja de produtos
 
-## Requisitos observáveis propostos
+- A mini loja é uma área funcional de demonstração e inclui produtos fictícios
+  de farmácia de manipulação, começando por um exemplo de vitamina D.
+- Permitir visualizar produtos e detalhes, adicionar/remover itens, alterar
+  quantidades, consultar o total demonstrativo e simular a finalização.
+- Produtos, preços, imagens e disponibilidade fictícios devem ser identificados
+  como demonstração. Não inventar dosagens, recomendações ou alegações de
+  tratamento/benefício.
+- Não processar pagamento nem coletar dados de cartão neste frontend. Uma futura
+  integração de pagamento dependerá do serviço NDL citado pelo usuário e de
+  contrato confirmado.
+- O microfrontend da loja deve ter build independente e ser carregado em
+  runtime. Lazy loading dentro do mesmo build não satisfaz esse objetivo.
 
-### Experiência e navegação
+### Consultas e solicitação de agendamento
 
-- O shell oferece navegação por teclado entre início e catálogo, indica a
-  localização atual e funciona sem mouse.
-- A página inicial exibe nome, apresentação e informações que Maria definir
-  para a loja selecionada.
-- Dois exemplos de loja permitem verificar visualmente que os dados de
-  apresentação variam sem duplicar a página inteira.
-- Rotas desconhecidas e falhas ao abrir uma área têm uma resposta compreensível
-  e não deixam o shell inutilizável.
+- Oferecer atendimentos farmacêuticos individualizados, presenciais em
+  Fortaleza e remotos. Detalhes de serviços específicos permanecem pendentes.
+- A área de consultas é separada da loja de produtos e apresenta um calendário
+  com datas e horários disponíveis. A origem dos horários no protótipo é
+  demonstrativa; não existe serviço de agenda confirmado.
+- A ação do usuário é **Solicitar agendamento**. A interface não declara uma
+  consulta confirmada somente porque um horário foi selecionado ou enviado.
+- Em uso real, o backend é responsável por validar disponibilidade e solicitações
+  simultâneas. O frontend apresenta a resposta, inclusive indisponibilidade.
+- A regra informada é cobrar 30% do valor da consulta para confirmá-la. O valor
+  da consulta está **pendente**; não calcular nem exibir um montante até que
+  seja definido. Sequência de reserva e pagamento depende dos contratos dos
+  serviços de backend/pagamento ainda não confirmados.
+- No protótipo sem backend, simular a solicitação com uma mensagem explícita de
+  demonstração, sem criar reserva real nem solicitar pagamento.
 
-### Catálogo e integração HTTP
+### Navegação, responsividade e estados
 
-- O catálogo apresenta nome, preço e disponibilidade conforme o contrato
-  confirmado; a miniatura é opcional e sua ausência não quebra o layout.
-- O consumidor segue `nextCursor` para solicitar mais itens; não pressupõe
-  `totalElements` ou `totalPages`, pois não aparecem no contrato inspecionado.
-- Carregamento, resultado vazio, erro de rede/HTTP e carregamento de próxima
-  página têm estados distinguíveis e mensagens úteis. Falha não é apresentada
-  como lista vazia.
-- O catálogo continua utilizável quando a API não responde, com opção de tentar
-  novamente quando isso fizer sentido.
-- O endereço da API não fica espalhado nos componentes. A estratégia de
-  ambiente/proxy/CORS será escolhida após verificar os ambientes disponíveis.
+- A sidebar fica fixa no desktop e recolhível no celular. Ela oferece acesso às
+  seções principais, WhatsApp, placeholder do Instagram e mini loja.
+- Navegação por teclado, foco visível, indicação da localização atual e
+  semântica acessível são requisitos.
+- Loading aparece quando houver espera real, como resolução do microfrontend ou
+  operação assíncrona; não adicionar atraso artificial a cada navegação.
+- Rotas desconhecidas e falhas do microfrontend têm resposta compreensível; uma
+  falha da loja não deve inutilizar o shell.
 
-### Microfrontend e resiliência
+## Fora de escopo
 
-- O catálogo precisa ser um artefato/build independente e ser buscado ou
-  resolvido em runtime. `loadChildren`/lazy loading dentro do mesmo build pode
-  melhorar carregamento, mas, sozinho, **não comprova microfrontend**.
-- A verificação registra evidência do build independente e da carga real do
-  remote (por exemplo, requisição do artefato remoto na aba Network ou log de
-  bootstrap remoto), não apenas de uma rota lazy.
-- Se a origem ou o artefato remoto falhar, o shell permanece navegável e mostra
-  um estado de indisponibilidade, sem tela em branco nem erro silencioso.
-- O estudante documenta os trade-offs da fronteira escolhida, seu acoplamento
-  ao Angular, compatibilidade de runtime e implicações de implantação antes de
-  adicionar dependências.
+- Pagamentos reais, captura de cartão ou confirmação de pagamento neste
+  frontend.
+- Garantir disponibilidade ou reserva de horário sem backend de agenda.
+- Gestão de estoque, catálogo real, recomendação/indicação clínica ou
+  administração de produtos.
+- Afirmar benefícios médicos, sugerir dosagem ou substituir orientação
+  profissional.
+- Escolher antecipadamente Module Federation, Web Components, iframe,
+  biblioteca, versão, hospedagem ou protocolo de publicação.
+- Alterar o backend ou presumir que o serviço NDL já oferece contratos de
+  pagamento, agenda, reserva ou catálogo adequados.
 
-### Acessibilidade e segurança
+## Requisitos observáveis
 
-- Estrutura semântica, rótulos acessíveis, foco visível, ordem de tabulação e
-  mensagens de erro perceptíveis são verificados manualmente e por testes
-  adequados ao projeto.
-- O contrato de tenant/loja e a autorização do backend são pendências
-  bloqueantes para uso real multi-loja. Testes no frontend não substituem
-  autorização no servidor; esconder ou filtrar produtos no cliente não isola
-  dados.
-- A origem e a política de confiança dos remotes devem ser avaliadas: código
-  carregado no navegador pode executar com privilégios da aplicação. Um
-  microfrontend não é, por si só, uma sandbox de segurança.
+### Portfólio e navegação
+
+- A página apresenta o nome aprovado, a atuação farmacêutica e conteúdo
+  derivado do material fornecido, sem credenciais ou serviços inventados.
+- A navegação entre portfólio, consultas e loja funciona por teclado e em
+  viewport estreito.
+- O avatar e os links sociais temporários são reconhecíveis como placeholders;
+  nenhum link fictício leva a uma conta real de outra pessoa.
+
+### Loja e microfrontend
+
+- O usuário pode explorar produtos demonstrativos, atualizar o carrinho e
+  concluir uma simulação sem pagamento real.
+- A ausência de dados reais não é representada como catálogo de produção.
+- Há evidência de build independente e de carregamento runtime do microfrontend,
+  por exemplo, artefatos distintos e request observado no navegador.
+- Se o artefato remoto falhar, o shell permanece navegável e informa a
+  indisponibilidade.
+
+### Solicitação de consulta
+
+- O calendário apresenta apenas os horários demonstrativos configurados para
+  o protótipo e permite selecionar data/horário.
+- O botão e as mensagens usam linguagem de solicitação; não prometem reserva
+  nem confirmação sem retorno de um backend.
+- A taxa de 30% é registrada como regra, mas seu cálculo permanece desabilitado
+  enquanto o preço estiver pendente.
+- A interface diferencia solicitação enviada, solicitação indisponível e
+  simulação local, quando esses estados forem aplicáveis.
+
+### Acessibilidade e confiança
+
+- Estrutura semântica, rótulos, foco visível, ordem de tabulação e mensagens
+  perceptíveis são revisados por testes e inspeção manual.
+- Dados profissionais, foto, contato, serviços e conteúdo de saúde precisam de
+  aprovação da profissional antes de publicação.
+- O frontend não é autoridade para disponibilidade de agenda ou pagamento;
+  o backend/serviço de pagamento deve validar as operações reais.
 
 ## Arquitetura de referência (a validar)
 
-- **Shell Angular:** composição visual, seleção/resolução da loja conforme
-  decisão de produto, rotas, navegação e tratamento de falha do remote.
-- **Configuração de loja:** contrato mínimo para apresentação e navegação.
-  Começar com exemplos locais é uma hipótese de aprendizado, não uma decisão
-  sobre a fonte de verdade de produção.
-- **Microfrontend de catálogo:** propriedade da área de catálogo e de sua
-  experiência; consumido pelo shell por um mecanismo runtime ainda a escolher.
-- **Acesso HTTP do catálogo:** contrato de cliente separado da apresentação
-  visual; mantém endpoint/base URL configuráveis e interpreta cursor e estados
-  de resposta.
-- **Backend NDL:** fonte dos dados de catálogo. Deve confirmar suporte a
-  escopo de loja, autorização, CORS e contrato antes de qualquer expectativa de
-  produção.
+- **Shell Angular:** composição do portfólio, navegação, rotas, contato e
+  apresentação de falhas de áreas remotas.
+- **Microfrontend da loja:** catálogo demonstrativo, carrinho e simulação de
+  finalização, em build independente carregado em runtime.
+- **Área de consultas:** página de calendário e solicitação. Sua fronteira
+  técnica ainda não foi decidida; não presumir que também será um microfrontend.
+- **Serviço de agenda:** não confirmado. O backend deverá validar horários,
+  conflitos e confirmação para qualquer uso real.
+- **Pagamento:** serviço em outro repositório NDL, conforme informado pelo
+  usuário; contrato e fluxo de integração pendentes de validação.
 
-### Trade-offs a discutir no spike
+No spike, comparar alternativas para o microfrontend e documentar compatibilidade
+com a versão real do Angular CLI, operação, acessibilidade, confiança de origem
+e comportamento de falha antes de adicionar dependências.
 
-| Alternativa a investigar | Vantagem potencial | Custo/risco a avaliar |
-|---|---|---|
-| Module Federation ou mecanismo equivalente | Integração entre aplicações e possibilidade de compartilhar dependências | Dependência e compatibilidade Angular/CLI/build; versionamento, resolução do remote e falha em runtime |
-| Web Component/custom element | Fronteira baseada em API do navegador e consumo relativamente independente do framework | Contrato de eventos/atributos, estilos, ciclo de vida, acessibilidade e estratégia de build |
-| Lazy loading no mesmo app | Simples e usa o roteador existente | Mesmo artefato e ciclo de release; não satisfaz, sozinho, a independência de build/runtime solicitada |
-| iframe | Separação de documento e origem pode oferecer uma fronteira mais forte | Integração visual/acessível, comunicação, autenticação e navegação mais complexas; não presumir como solução |
+## Decisões abertas e pendências
 
-Nenhuma alternativa é aprovada por esta tabela. Comparar primeiro com a versão
-real do Angular CLI, os requisitos de implantação e a capacidade operacional.
+1. **Pendente:** valor da consulta e se difere entre atendimento presencial e
+   remoto. A regra de 30% não pode ser calculada sem isso.
+2. **Pendente:** detalhes/nome de serviços, além da consulta individualizada
+   presencial ou remota já descrita no material.
+3. **Pendente:** produtos demonstrativos finais, preços e imagens; qualquer
+   conteúdo inicial deve estar marcado como fictício.
+4. **Pendente:** foto aprovada e links reais de redes sociais. Usar placeholders
+   até a profissional fornecer/aprovar esses materiais.
+5. **Pendente:** contrato do serviço NDL para pagamento e definição de como a
+   confirmação do pagamento se relaciona com o pedido de agenda.
+6. **Pendente para uso real:** serviço/backend responsável pela disponibilidade,
+   reserva concorrente e resposta de solicitação de horário.
+7. **Pendente:** hospedagem/origens permitidas do microfrontend, estratégia de
+   publicação e navegadores suportados.
 
-## Decisões abertas — retornar a Maria
-
-1. Como a loja é escolhida e identificada: domínio/subdomínio, segmento de URL,
-   seleção explícita ou outro mecanismo? Qual deve acontecer em URL inválida?
-2. Quais campos, conteúdo, tema e comportamento podem variar entre lojas?
-3. De onde vêm configurações de loja (backend, configuração de build ou outra
-   fonte) e quem as administra?
-4. Os catálogos são compartilhados entre lojas ou cada loja tem catálogo
-   próprio? O backend precisa filtrar/autorizar por loja? Qual identificador e
-   regra de isolamento?
-5. O endpoint `GET /product/sku` já é o contrato pretendido para esse catálogo?
-   Existe filtro por loja/tenant, autenticação, autorização e política de
-   disponibilidade?
-6. Qual é a origem real do serviço por ambiente? Há proxy de desenvolvimento,
-   CORS configurado, ambientes de staging e limites de tamanho/paginação?
-7. Onde os remotes serão hospedados, como suas URLs são publicadas/atualizadas e
-   quais origens podem ser confiáveis? O shell precisa tolerar versões
-   diferentes do remote?
-8. Qual suporte de navegadores, viewport e comportamento de fallback é
-   necessário?
-
-Até essas respostas chegarem, os exemplos de loja, a base `localhost:8080` e
-qualquer fronteira técnica são hipóteses explícitas e provisórias.
+As pendências comerciais e de integração não impedem o shell nem os fluxos
+demonstrativos. Não apresentar como confirmada nenhuma integração real.
 
 ## Fluxo de aprendizagem e revisão
 
-1. **Maria (analyst):** esclarece requisitos, resolve perguntas abertas e
-   confirma critérios.
-2. **Wilson (arquiteto):** organiza arquitetura, trade-offs, dependências e
-   tarefas pequenas; encaminha lacunas a Maria.
-3. **Guanabara (implementação/mentoria):** orienta o estudante passo a passo e
-   revisa o que ele implementar; não entrega a aplicação pronta.
-4. **Carla (QA):** transforma os critérios em cenários, verifica evidências,
-   acessibilidade e falhas e relata pendências.
+1. **Maria (analista):** esclarece requisitos e mantém pendências explícitas.
+2. **Wilson (arquiteto):** organiza arquitetura, trade-offs e tarefas pequenas.
+3. **Guanabara (implementação/mentoria):** orienta o estudante e revisa seu
+   trabalho; não entrega a aplicação pronta.
+4. **Carla (QA):** verifica critérios, evidências, acessibilidade e falhas.
 
-O estudante implementa. Antes de cada etapa, pode pedir explicação e dicas;
-depois, compartilha a implementação para revisão. Não criar issues externas
-como parte desta trilha.
+O estudante implementa. Antes de cada etapa, pode pedir explicação; depois,
+compartilha a implementação para revisão. Não criar issues externas como parte
+desta trilha.
 
 ## Critério de conclusão
 
-A trilha só pode ser considerada concluída quando os critérios de produto
-confirmados por Maria forem atendidos; o catálogo comprovar build independente
-e carregamento runtime; estados de serviço/remote indisponíveis e lista vazia
-estiverem verificados; testes e acessibilidade tiverem evidências; e a equipe
-responsável pelo backend confirmar e validar autorização/isolamento de dados por
-loja para qualquer uso real. Uma demonstração local não é evidência de
-segurança nem de disponibilidade de produção.
+A trilha de protótipo só se conclui quando o portfólio, a loja remota, o
+carrinho/simulação e o fluxo demonstrativo de solicitação estiverem verificados
+com testes, build e evidências de acessibilidade. Não declarar pagamentos,
+agenda ou disponibilidade reais sem contratos e validações dos serviços
+responsáveis.
