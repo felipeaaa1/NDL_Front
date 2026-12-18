@@ -56,9 +56,9 @@ Construir, de forma incremental, uma experiência em que:
   qualificações.
 - A identidade visual proposta e aprovada para o protótipo usa verde-oliva,
   branco e bege, com estilo moderno, elegante e acolhedor.
-- Usar um avatar genérico temporário. O WhatsApp informado no material pode ser
-  usado como contato profissional após confirmação para publicação. O Instagram
-  fica como placeholder demonstrativo, sem encaminhar para perfil de terceiros.
+- Usar um avatar genérico temporário. A sidebar apresenta ícones de WhatsApp e
+  Instagram como contatos; o usuário informou que testou o WhatsApp e confirmou
+  o Instagram. Esses ícones não são links de navegação para a página `/contatos`.
 
 ### Loja de produtos
 
@@ -96,7 +96,9 @@ Construir, de forma incremental, uma experiência em que:
 ### Navegação, responsividade e estados
 
 - A sidebar fica fixa no desktop e recolhível no celular. Ela oferece acesso às
-  seções principais, WhatsApp, placeholder do Instagram e mini loja.
+  seções principais, ícones de WhatsApp e Instagram para contato e mini loja;
+  não oferece link de navegação para `/contatos`. A rota/página `/contatos`
+  existente não faz parte desta alteração e não deve ser removida ou modificada.
 - Navegação por teclado, foco visível, indicação da localização atual e
   semântica acessível são requisitos.
 - Loading aparece quando houver espera real, como resolução do microfrontend ou
@@ -126,8 +128,9 @@ Construir, de forma incremental, uma experiência em que:
   derivado do material fornecido, sem credenciais ou serviços inventados.
 - A navegação entre portfólio, consultas e loja funciona por teclado e em
   viewport estreito.
-- O avatar e os links sociais temporários são reconhecíveis como placeholders;
-  nenhum link fictício leva a uma conta real de outra pessoa.
+- O avatar temporário é reconhecível como placeholder. Os ícones de WhatsApp e
+  Instagram representam os contatos confirmados, não destinos de navegação para
+  `/contatos`; nenhum link fictício leva a uma conta de terceiros.
 
 ### Loja e microfrontend
 
@@ -184,8 +187,9 @@ e comportamento de falha antes de adicionar dependências.
    presencial ou remota já descrita no material.
 3. **Pendente:** produtos demonstrativos finais, preços e imagens; qualquer
    conteúdo inicial deve estar marcado como fictício.
-4. **Pendente:** foto aprovada e links reais de redes sociais. Usar placeholders
-   até a profissional fornecer/aprovar esses materiais.
+4. **Pendente:** foto aprovada. Os contatos por WhatsApp e Instagram foram
+   confirmados pelo usuário; a aprovação do conteúdo profissional antes da
+   publicação continua necessária.
 5. **Pendente:** contrato do serviço NDL para pagamento e definição de como a
    confirmação do pagamento se relaciona com o pedido de agenda.
 6. **Pendente para uso real:** serviço/backend responsável pela disponibilidade,
