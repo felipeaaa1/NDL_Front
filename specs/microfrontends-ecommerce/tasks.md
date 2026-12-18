@@ -12,8 +12,11 @@ integração real estão registradas e não são tratadas como decisões confirm
 
 - Portfólio de **Adelita Duanra Arnaud**, apresentada como farmacêutica.
 - Seções: Início, Sobre, Formação, Serviços, Método e Contatos.
-- Sidebar fixa no desktop e recolhível no celular; inclui WhatsApp, placeholder
-  do Instagram e acesso à mini loja.
+- Sidebar fixa no desktop e recolhível no celular; inclui ícones de WhatsApp e
+  Instagram como contatos e acesso à mini loja, sem link de navegação para
+  `/contatos`. O usuário informou que testou o WhatsApp e confirmou o Instagram.
+- A rota/página `/contatos` existente não foi explicitamente solicitada para
+  remoção e não deve ser alterada.
 - Loja de demonstração com produtos e consulta como ofertas distintas. O
   catálogo começa com produtos fictícios de farmácia de manipulação, como
   vitamina D, sem doses ou promessas terapêuticas inventadas.
@@ -25,15 +28,17 @@ integração real estão registradas e não são tratadas como decisões confirm
 - Pagamento real ficará a cargo de outro serviço no repositório NDL; contrato
   de integração ainda pendente. O protótipo não processa pagamentos.
 - Identidade visual do protótipo: verde-oliva, branco e bege.
-- Usar avatar genérico e link social demonstrativo até obter materiais reais
-  aprovados.
+- Usar avatar genérico temporário. Os contatos por WhatsApp e Instagram foram
+  confirmados pelo usuário; a aprovação do conteúdo profissional antes da
+  publicação continua necessária.
 - Loading somente durante espera real, sem atraso artificial em toda navegação.
 - O microfrontend continua obrigatório como objetivo de aprendizado; tecnologia
   e hospedagem serão avaliadas no spike.
 
 **Pendências:** preço da consulta, detalhes finais de serviços e produtos,
-materiais/links reais, contratos de agenda e pagamento, publicação do remote e
-requisitos de produção. Ver `spec.md`; não inventar valores ou integrações.
+foto e aprovação do conteúdo profissional, contratos de agenda e pagamento,
+publicação do remote e requisitos de produção. Ver `spec.md`; não inventar
+valores ou integrações.
 
 **Aceite:** decisões do protótipo e pendências estão distintas; a proposta
 anterior de multi-loja foi removida dos artefatos.
@@ -81,10 +86,13 @@ responsiva e estado atual identificável.
 **Passos orientados:**
 
 1. Criar destinos claros para Início, Sobre, Formação, Serviços, Método,
-   Contatos, Consultas e Loja, com placeholders explícitos onde necessário.
+   Consultas e Loja, com placeholders explícitos onde necessário. Não criar
+   link de navegação para `/contatos`; preservar a rota/página existente sem
+   alterá-la.
 2. Manter a sidebar fixa em desktop e operável/recolhível em viewport estreito.
-3. Representar o WhatsApp profissional e o Instagram provisório sem inventar
-   um perfil ou redirecionar a pessoa para uma conta de terceiros.
+3. Representar os contatos confirmados de WhatsApp e Instagram com ícones, sem
+   criar link de navegação para `/contatos` ou redirecionar a pessoa para uma
+   conta de terceiros.
 4. Testar navegação por links, indicador de rota atual, foco visível e rota
    desconhecida.
 
@@ -113,9 +121,9 @@ placeholder.
 2. Usar o nome **Adelita Duanra Arnaud** e a descrição farmacêutica fornecida.
    Não acrescentar o título “Dra.” nem credenciais, serviços ou resultados
    clínicos não confirmados.
-3. Usar avatar genérico e Instagram demonstrativo até receber materiais reais
-   aprovados. Identificar claramente os placeholders e não criar links falsos
-   para perfis de terceiros.
+3. Usar avatar genérico temporário e identificá-lo como placeholder. Os ícones
+   de WhatsApp e Instagram são contatos confirmados; não criar links falsos para
+   perfis de terceiros.
 4. Aplicar a paleta aprovada do protótipo: verde-oliva, branco e bege.
 5. Manter preço e detalhes específicos de serviços como pendências, sem
    inventá-los.

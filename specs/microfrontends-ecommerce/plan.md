@@ -45,8 +45,10 @@ Browser
 
 - **Shell:** mantém o portfólio e a navegação utilizáveis mesmo se a loja remota
   não carregar.
-- **Portfólio:** apresenta conteúdo aprovado e usa avatar/links provisórios
-  identificados como demonstração.
+- **Portfólio:** apresenta conteúdo aprovado e usa avatar provisório identificado
+  como demonstração. A sidebar usa ícones de WhatsApp e Instagram como contatos,
+  sem link de navegação para `/contatos`; a rota/página existente não deve ser
+  alterada.
 - **Microfrontend da loja:** é responsável pelo catálogo e carrinho de
   demonstração; sua independência exige builds e carregamento runtime reais.
 - **Área de consultas:** apresenta calendário e coleta uma solicitação. O
@@ -128,8 +130,8 @@ MFE-08 Revisão final, testes e acessibilidade
 
 - Usar somente teclado para navegar pelas páginas; conferir foco, estado ativo,
   nomes acessíveis e menu recolhível no celular.
-- Confirmar que avatar e links provisórios estão claramente identificados e
-  que nenhum placeholder encaminha a um perfil real de terceiro.
+- Confirmar que o avatar provisório está identificado e que os ícones de
+  WhatsApp e Instagram representam contatos, não navegação para `/contatos`.
 - Na aba Network, confirmar requisição do artefato remoto separado e provar que
   a loja carrega em runtime, não embutida no bundle do shell.
 - Simular remote indisponível e verificar fallback com shell ainda utilizável.
@@ -146,7 +148,7 @@ MFE-08 Revisão final, testes e acessibilidade
 |---|---|
 | Lazy loading confundido com microfrontend | Exigir builds distintos e evidência de carga runtime |
 | Remote indisponível derruba a experiência | Fallback isolado; shell permanece navegável |
-| Placeholder parece dado real | Identificar avatar, rede social e dados de catálogo como demonstração |
+| Placeholder parece dado real | Identificar o avatar provisório e os dados de catálogo como demonstração; usar os ícones confirmados de WhatsApp e Instagram como contatos |
 | Produtos de saúde sugerem indicação clínica | Usar conteúdo fictício; não inventar dose ou alegação terapêutica |
 | Horário demonstrativo parece reservado | Usar “Solicitar agendamento”; não afirmar confirmação sem backend |
 | Solicitações simultâneas | Backend deve validar disponibilidade e reserva; frontend apresenta resultado |
