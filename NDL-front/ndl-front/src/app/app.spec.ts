@@ -57,7 +57,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-home figcaption')?.textContent).toContain('provisória');
+    expect(compiled.querySelector('app-home figcaption')?.textContent).toContain('aprovação profissional');
 
     const formationLink = compiled.querySelector<HTMLAnchorElement>('app-home a[href="/#formacao"]');
     if (!formationLink) throw new Error('Formation link is missing');

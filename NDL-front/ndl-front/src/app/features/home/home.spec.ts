@@ -22,4 +22,11 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the profile photo with an accessible description', () => {
+    const image = fixture.nativeElement.querySelector('.portrait img') as HTMLImageElement | null;
+
+    expect(image?.getAttribute('src')).toBe('profile.jpeg');
+    expect(image?.alt).toBe('Adelita Duanra Arnaud, farmacêutica');
+  });
+
 });
