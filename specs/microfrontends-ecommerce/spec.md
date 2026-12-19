@@ -16,8 +16,10 @@ não foi escolhida.
 ## Contexto verificado
 
 - A aplicação Angular está em `NDL-front/ndl-front/`, usa Angular 21.2,
-  TypeScript 5.9, SCSS e Vitest. A rota raiz ainda renderiza a Home mínima; não
-  há configuração de microfrontend identificada.
+  TypeScript 5.9, SCSS e Vitest. O shell apresenta portfólio em rolagem contínua
+  e Consultas com calendário demonstrativo. `/loja` contém apenas um componente
+  local em construção. A implementação pronta de MFE-04/05/06 foi retirada
+  intencionalmente; essas etapas aguardam implementação pelo estudante.
 - O material profissional fornecido pelo usuário identifica **Adelita Duanra
   Arnaud**, farmacêutica, CRF-CE 4228, com formação em Ciências Farmacêuticas e
   mestrado em Imunologia Básica e Aplicada. A profissional atende em Fortaleza
@@ -82,6 +84,8 @@ Construir, de forma incremental, uma experiência em que:
 - A área de consultas é separada da loja de produtos e apresenta um calendário
   com datas e horários disponíveis. A origem dos horários no protótipo é
   demonstrativa; não existe serviço de agenda confirmado.
+- No protótipo atual, Consultas integra a rolagem do portfólio, mantendo a
+  rota individual. A solicitação é simulada localmente, sem envio.
 - A ação do usuário é **Solicitar agendamento**. A interface não declara uma
   consulta confirmada somente porque um horário foi selecionado ou enviado.
 - Em uso real, o backend é responsável por validar disponibilidade e solicitações

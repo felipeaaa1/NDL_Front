@@ -1,4 +1,76 @@
-<h2>Página inicial</h2>
+<div class="home">
+  <section appScrollReveal class="hero" id="inicio" aria-labelledby="home-title">
+    <div class="hero__copy">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> Cuidado farmacêutico</p>
+      <h1 id="home-title">Adelita Duanra <span>Arnaud.</span></h1>
+      <p class="hero__role">Farmacêutica</p>
+      <p class="hero__description">
+        Atendimento farmacêutico individualizado, presencial em Fortaleza e também remoto.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" routerLink="/" fragment="sobre">Conheça minha trajetória <span aria-hidden="true">↗</span></a>
+        <a class="button button--outline" routerLink="/" fragment="servicos">Ver atendimentos <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero__availability">Fortaleza e atendimento remoto</p>
+    </div>
 
-<p>Contatos disponíveis no menu de navegação.</p>
-<p>Etapa atual: MFE-02 — navegação e sidebar em verificação.</p>
+    <figure class="portrait">
+      <div class="portrait__frame">
+        <svg viewBox="0 0 300 340" aria-hidden="true" focusable="false">
+          <circle cx="150" cy="135" r="95" fill="#d0e7bb" />
+          <path d="M75 310c4-63 30-102 75-102s71 39 75 102" fill="#7fa66e" />
+          <circle cx="150" cy="130" r="51" fill="#f3e7d4" />
+          <path d="M99 130c-4-42 19-64 51-64s55 22 51 64c-14-3-26-12-34-23-18 17-44 24-68 23Z" fill="#426d45" />
+          <path d="M94 310c7-51 26-75 56-75s49 24 56 75" fill="#edf5e6" />
+        </svg>
+      </div>
+      <figcaption>Ilustração genérica provisória · foto pendente de aprovação</figcaption>
+    </figure>
+  </section>
+
+  <section appScrollReveal class="discover" aria-labelledby="discover-title">
+    <div class="discover__heading">
+      <div>
+        <p class="eyebrow">Conheça mais</p>
+        <h2 id="discover-title">Um pouco sobre meu trabalho</h2>
+      </div>
+      <p>Informações profissionais e caminhos para conhecer o atendimento.</p>
+    </div>
+    <div class="discover__grid">
+      <a class="discover__card" routerLink="/" fragment="sobre">
+        <span class="discover__number">01</span>
+        <h3>Sobre mim</h3>
+        <p>Conheça Adelita e sua atuação farmacêutica.</p>
+        <span class="discover__arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="discover__card" routerLink="/" fragment="formacao">
+        <span class="discover__number">02</span>
+        <h3>Formação</h3>
+        <p>Conheça a trajetória acadêmica e profissional.</p>
+        <span class="discover__arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="discover__card" routerLink="/" fragment="servicos">
+        <span class="discover__number">03</span>
+        <h3>Atendimentos</h3>
+        <p>Veja as modalidades presencial e remota.</p>
+        <span class="discover__arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+  <p class="home__status">Conteúdo e foto definitivos pendentes de aprovação profissional.</p>
+  <section appScrollReveal class="portfolio-section" id="sobre" aria-label="Sobre mim">
+    <app-about [embedded]="true" />
+  </section>
+  <section appScrollReveal class="portfolio-section" id="formacao" aria-label="Formação">
+    <app-training [embedded]="true" />
+  </section>
+  <section appScrollReveal class="portfolio-section" id="servicos" aria-label="Serviços">
+    <app-services [embedded]="true" />
+  </section>
+  <section appScrollReveal class="portfolio-section" id="metodo" aria-label="Método">
+    <app-method [embedded]="true" />
+  </section>
+  <section appScrollReveal class="portfolio-section" id="consultas" aria-label="Consultas">
+    <app-appointments [embedded]="true" />
+  </section>
+</div>

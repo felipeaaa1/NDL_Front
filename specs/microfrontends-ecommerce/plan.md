@@ -11,18 +11,17 @@ O MFE-00 está concluído quanto ao escopo do protótipo. Preço, conteúdo fina
 contratos de agenda/pagamento e operação de produção permanecem explicitamente
 pendentes.
 
-## Ponto de partida confirmado
+## Ponto de partida atual
 
 Aplicação: `NDL-front/ndl-front/`.
 
-- `src/app/features/home/`: componente standalone simples e seu template/teste.
-- `src/app/app.routes.ts`: rota raiz renderiza diretamente `Home`.
-- `src/app/app.config.ts`: registra `provideRouter`.
-- `src/app/app.ts` e `app.html`: composição atual da aplicação.
-- `package.json` e `angular.json`: Angular 21.2/CLI e build application atual;
-  não se identificou configuração de microfrontend.
-- `core` e `shared` só aparecem como proposta no README; não assumir que
-  existem nem criar ambos por convenção sem necessidade justificada.
+- `Home` compõe o portfólio em rolagem contínua, incluindo Consultas; as
+  rotas individuais e a página de contatos permanecem disponíveis.
+- `src/app/shared/` contém recursos visuais compartilhados do portfólio.
+- `/loja` usa somente um componente local mínimo. `angular.json` contém apenas
+  `ndl-front`; não há configuração de microfrontend.
+- A implementação pronta de MFE-04/05/06 foi retirada intencionalmente para
+  aprendizado; as três tarefas estão pendentes para o estudante.
 
 O conteúdo profissional foi informado pelo usuário, não validado de forma
 independente. A profissional aprova o conteúdo, foto e contatos antes de
@@ -73,6 +72,31 @@ Browser
 O spike (MFE-04) compara ao menos duas opções viáveis para Angular 21.2/CLI
 atual e verifica builds separados e carga em runtime. Não escolher nem instalar
 uma dependência antes de avaliar compatibilidade e trade-offs.
+
+### Situação da fronteira da loja
+
+A implementação pronta anterior foi retirada intencionalmente. Não há prova
+remota atual nem decisão técnica imposta: MFE-04/05/06 devem ser realizadas
+pelo estudante. A escolha e a revisão da fronteira cabem a Wilson.
+
+O portfólio agora inclui Consultas na rolagem contínua; Loja continua em rota
+própria. As rotas individuais foram preservadas. O calendário usa datas do mês
+atual e horários explicitamente demonstrativos, sem enviar solicitações.
+Por decisão posterior do usuário (opção 3), o fundo de gradientes foi removido.
+As seções agora usam fade simples de 600ms ao entrar no viewport, uma vez por
+montagem, com Intersection Observer. Sem suporte ou com movimento reduzido,
+o conteúdo permanece visível; foco por teclado revela imediatamente.
+O shell renderiza um DNA SVG original, verde-claro e desfocado,
+com deslocamento de -24px a 24px em ciclos alternados de 8 segundos, opacidade
+de 18% e desfoque de 0.4px, conforme ajuste posterior solicitado pelo usuário.
+O DNA é decorativo e não captura cliques. O controle de pausa foi removido
+por pedido do usuário; redução de movimento continua desativando o movimento.
+A ausência de pausa na animação contínua é uma pendência frente a WCAG 2.2.2,
+não uma garantia de conformidade. Referências:
+[Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API),
+[SVG path](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/path),
+[animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation) e
+[prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
 
 ## Sequência, dependências e critérios de avanço
 

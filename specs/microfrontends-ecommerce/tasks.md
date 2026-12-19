@@ -108,6 +108,10 @@ assistiva.
 
 ## MFE-03 — Apresentar o conteúdo profissional
 
+**Status:** implementação do protótipo concluída. O usuário aprovou o visual
+no celular e no computador. Conteúdo e foto definitivos ainda dependem de
+aprovação profissional antes de publicação.
+
 **Objetivo:** estruturar o portfólio com conteúdo aprovado e placeholders
 temporários identificados.
 
@@ -137,6 +141,10 @@ como informação real.
 **Dependências:** MFE-00 e MFE-01; navegação de MFE-02 recomendada.
 
 ## MFE-04 — Spike: provar build independente e carga em runtime
+
+**Status:** pendente. A implementação pronta anterior foi retirada
+intencionalmente para que o estudante realize a etapa; não há prova remota atual.
+Revisão arquitetural por Wilson pendente.
 
 **Objetivo:** selecionar, com evidência, uma fronteira de microfrontend viável
 para shell e mini loja.
@@ -168,6 +176,9 @@ opção for compatível, retornar à decisão.
 
 ## MFE-05 — Tratar indisponibilidade do microfrontend
 
+**Status:** pendente. A integração e os testes do loader anterior foram
+retirados intencionalmente para implementação pelo estudante.
+
 **Objetivo:** manter o shell utilizável se o remote falhar, demorar ou não
 corresponder ao contrato.
 
@@ -188,6 +199,9 @@ nem inutiliza a navegação global.
 **Dependências:** MFE-04.
 
 ## MFE-06 — Criar loja demonstrativa e carrinho
+
+**Status:** pendente. Catálogo e carrinho anteriores foram retirados
+intencionalmente; `/loja` contém apenas um placeholder local para o estudante.
 
 **Objetivo:** demonstrar compra de produtos sem cobrança real.
 
@@ -214,6 +228,11 @@ transação real.
 permanece fora desta tarefa e depende de contrato futuro.
 
 ## MFE-07 — Criar calendário e solicitação de consulta
+
+**Status:** protótipo demonstrativo implementado. Permite selecionar data e
+horário e simular solicitação; não envia dados nem cria reserva. Testes
+verificam alinhamento do calendário e reinício da seleção; teclado exercitado
+no navegador. A taxa de 30% é textual, sem cálculo ou cobrança.
 
 **Objetivo:** permitir escolher horários demonstrativos e enviar uma solicitação
 sem afirmar que o agendamento foi reservado.
@@ -242,6 +261,26 @@ confirmados; conflito real é responsabilidade do backend.
 não bloqueiam o protótipo demonstrativo.
 
 ## MFE-08 — Revisar qualidade, acessibilidade e limites de integração
+
+**Status:** pendente para a solução completa, incluindo MFE-04/05/06. As
+observações históricas abaixo não certificam acessibilidade nem publicação.
+
+**Evidências da entrega:**
+
+- Chrome com builds de produção: viewport desktop de 1280px e móvel de 390px,
+  sem overflow horizontal; navegação por seção e fechamento do menu móvel.
+- Teclado: seleção de dia exercitada no calendário.
+- Efeitos (opção 3 aprovada pelo usuário): fade simples por seção e DNA distante,
+  substituindo o fundo de gradientes anterior. Chrome confirmou opacidade de
+  0 para valor intermediário e 1 e deslocamento do DNA. Posteriormente, o usuário
+  solicitou remover a pausa e aumentar visibilidade/velocidade: ciclos de 8s,
+  amplitude de 48px e opacidade de 18%. Redução de movimento é preservada.
+  Sem pausa, a animação contínua exige revisão frente a WCAG 2.2.2 antes de
+  publicação acessível.
+- Hierarquia de títulos das seções incorporadas corrigida; rótulos e mensagens
+  de simulação presentes. Revisão completa com leitor de tela/Carla pendente.
+- Contratos reais, disponibilidade concorrente, conteúdo profissional e
+  publicação continuam pendentes; não houve integração de pagamento ou agenda.
 
 **Objetivo:** verificar o fluxo completo e separar demonstração local de
 garantias dos serviços reais.

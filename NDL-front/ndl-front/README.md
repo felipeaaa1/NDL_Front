@@ -41,7 +41,7 @@ ng version
 Para iniciar o servidor de desenvolvimento:
 
 ```bash
-ng serve
+ng serve ndl-front
 ```
 
 Depois abra no navegador:
@@ -51,6 +51,37 @@ http://localhost:4200
 ```
 
 O Angular fará **hot reload automaticamente** sempre que o código for alterado.
+
+## Estado da loja
+
+O workspace tem apenas a aplicação `ndl-front`. A rota `/loja` apresenta um
+componente local mínimo, em construção. A implementação pronta do projeto
+remoto, catálogo, carrinho e integração foi retirada intencionalmente para que
+o estudante construa a solução. MFE-04, MFE-05 e MFE-06 estão pendentes.
+
+```bash
+npm test -- --watch=false
+npm run build
+```
+
+O calendário e seus horários são demonstrativos. Solicitar consulta não envia
+dados nem reserva horário. Conteúdo profissional e foto definitiva dependem
+de aprovação antes da publicação; preço da consulta e contratos de backend,
+agenda concorrente e pagamento NDL continuam pendentes.
+
+As seções usam fade simples ao entrar na tela, uma vez por montagem, via
+Intersection Observer. Sem suporte ou com movimento reduzido, o conteúdo
+permanece visível; foco por teclado também revela a seção imediatamente.
+O fundo anterior foi substituído por um DNA SVG original, verde-claro e
+levemente desfocado, com deslocamento de -24px a 24px em ciclos alternados de
+8 segundos e opacidade de 18%. Está presente no shell.
+O botão de pausa foi removido por solicitação do usuário, e
+`prefers-reduced-motion` desativa seu movimento. Consulte a decisão e a revisão em
+[plan.md](../../specs/microfrontends-ecommerce/plan.md) e
+[tasks.md](../../specs/microfrontends-ecommerce/tasks.md).
+
+Sem controle de pausa para a animação contínua, não afirmar conformidade com
+WCAG 2.2.2; essa decisão deve ser revista antes de publicação acessível.
 
 ---
 

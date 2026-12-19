@@ -1,0 +1,58 @@
+.calendar {
+  max-width: 40rem;
+  margin-top: 2rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid #d7e7cf;
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: #173a25;
+}
+
+caption {
+  padding-bottom: 1rem;
+  color: #267743;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+  text-transform: capitalize;
+}
+
+th,
+td {
+  height: clamp(2.5rem, 8vw, 4rem);
+  border: 1px solid #d7e7cf;
+  text-align: center;
+}
+
+th {
+  color: #195f35;
+  font-size: 0.8rem;
+}
+
+button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #267743;
+  border-radius: 0.5rem;
+  color: #195f35;
+  background: #fff;
+  cursor: pointer;
+}
+
+td button { width: 100%; border: 0; }
+button[aria-pressed="true"], .request { color: white; background: #267743; }
+button:focus-visible { outline: 3px solid #173a25; outline-offset: 2px; }
+button:disabled { color: #455e49; background: #e4f0dc; cursor: default; }
+.times { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
+.request { margin-top: 1rem; padding: 0.5rem 1rem; }
+
+@media (max-width: 25rem) {
+  .calendar { padding: 0.25rem; }
+  td button { min-width: 0; }
+}

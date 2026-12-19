@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "start": "ng serve ndl-front",
+    "build": "ng build ndl-front",
+    "watch": "ng build ndl-front --watch --configuration development",
+    "test": "ng test ndl-front"
   },
   "private": true,
   "packageManager": "npm@11.3.0",

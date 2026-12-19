@@ -1,2 +1,9 @@
-<h2>Método</h2>
-<p>Esta página está em construção.</p>
+<article class="portfolio-page">
+  <p class="eyebrow">Como funciona</p>
+  @if (embedded()) {
+    <h2 class="portfolio-page__title">Método</h2>
+  } @else {
+    <h1 class="portfolio-page__title">Método</h1>
+  }
+  <p class="portfolio-page__intro">O atendimento farmacêutico é individualizado. Os detalhes do método estão em definição.</p>
+</article>

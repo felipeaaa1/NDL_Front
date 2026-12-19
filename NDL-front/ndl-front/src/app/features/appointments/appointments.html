@@ -1,2 +1,50 @@
-<h2>Consultas</h2>
-<p>Esta página está em construção.</p>
+<article class="portfolio-page">
+  <p class="eyebrow">Atendimento farmacêutico</p>
+  @if (embedded()) {
+    <h2 class="portfolio-page__title">Consultas</h2>
+  } @else {
+    <h1 class="portfolio-page__title">Consultas</h1>
+  }
+  <p class="portfolio-page__intro">Calendário e horários demonstrativos para estudo. Não representam disponibilidade real.</p>
+  <div class="calendar">
+    <table>
+      <caption>{{ month }}</caption>
+      <thead>
+        <tr>
+          <th scope="col" abbr="Domingo">Dom</th>
+          <th scope="col" abbr="Segunda-feira">Seg</th>
+          <th scope="col" abbr="Terça-feira">Ter</th>
+          <th scope="col" abbr="Quarta-feira">Qua</th>
+          <th scope="col" abbr="Quinta-feira">Qui</th>
+          <th scope="col" abbr="Sexta-feira">Sex</th>
+          <th scope="col" abbr="Sábado">Sáb</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (week of weeks; track $index) {
+          <tr>
+            @for (day of week; track $index) {
+              <td>
+                @if (day !== null) {
+                  <button type="button" [attr.aria-label]="'Selecionar ' + day + ' de ' + month"
+                    [attr.aria-pressed]="selectedDay() === day" (click)="selectDay(day)">{{ day }}</button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (selectedDay()) {
+    <div class="times" role="group" aria-label="Horários demonstrativos">
+      @for (time of times; track time) {
+        <button type="button" [attr.aria-pressed]="selectedTime() === time"
+          (click)="selectTime(time)">{{ time }}</button>
+      }
+    </div>
+  }
+  <button class="request" type="button" [disabled] (click)="request()">Solicitar agendamento</button>
+  <p role="status">{{ status() }}</p>
+  <p>A regra comercial informada prevê taxa de 30% para confirmação. O preço está pendente; este protótipo não calcula nem cobra valores. Um backend deverá validar disponibilidade e solicitações simultâneas antes de qualquer reserva real.</p>
+</article>

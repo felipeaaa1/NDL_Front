@@ -1,2 +1,19 @@
-<h2>Sobre Mim</h2>
-<p>Em construção</p>
+<article class="portfolio-page">
+  <p class="eyebrow">Conheça minha trajetória</p>
+  @if (embedded()) {
+    <h2 class="portfolio-page__title">Sobre mim</h2>
+  } @else {
+    <h1 class="portfolio-page__title">Sobre mim</h1>
+  }
+  <p class="portfolio-page__intro">Adelita Duanra Arnaud é farmacêutica e realiza atendimentos em Fortaleza e de forma remota.</p>
+  <div class="portfolio-page__grid">
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Formação</h3> } @else { <h2>Formação</h2> }
+      <p>Formação em Ciências Farmacêuticas e mestrado em Imunologia Básica e Aplicada.</p>
+    </section>
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Atendimento</h3> } @else { <h2>Atendimento</h2> }
+      <p>Atendimento farmacêutico individualizado, presencial em Fortaleza e remoto.</p>
+    </section>
+  </div>
+</article>

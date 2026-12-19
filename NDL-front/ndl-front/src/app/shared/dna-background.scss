@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.dna {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(100% - var(--dna-sidebar, 0px));
+  height: 100svh;
+  z-index: -1;
+  pointer-events: none;
+  color: #267743;
+  opacity: 0.18;
+  filter: blur(0.4px);
+  animation: dna-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes dna-drift {
+  from { transform: translateY(-24px); }
+  to { transform: translateY(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dna { animation: none; }
+}

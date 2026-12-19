@@ -4,13 +4,13 @@
   {{ menuOpen() ? '✕' : '☰' }}
 </button>
   <ul id="navigation-links" [class.open]="menuOpen()">
-    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Início</a></li>
-    <li><a routerLink="/sobre" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Sobre</a></li>
-    <li><a routerLink="/metodo" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Método</a></li>
+    <li><a routerLink="/" fragment="inicio" [class.active]="currentPortfolioItem('inicio')" [attr.aria-current]="currentPortfolioItem('inicio')" (click)="closeMenu($event, menuButton)">Início</a></li>
+    <li><a routerLink="/" fragment="sobre" [class.active]="currentPortfolioItem('sobre')" [attr.aria-current]="currentPortfolioItem('sobre')" (click)="closeMenu($event, menuButton)">Sobre</a></li>
+    <li><a routerLink="/" fragment="formacao" [class.active]="currentPortfolioItem('formacao')" [attr.aria-current]="currentPortfolioItem('formacao')" (click)="closeMenu($event, menuButton)">Formação</a></li>
+    <li><a routerLink="/" fragment="servicos" [class.active]="currentPortfolioItem('servicos')" [attr.aria-current]="currentPortfolioItem('servicos')" (click)="closeMenu($event, menuButton)">Serviços</a></li>
+    <li><a routerLink="/" fragment="metodo" [class.active]="currentPortfolioItem('metodo')" [attr.aria-current]="currentPortfolioItem('metodo')" (click)="closeMenu($event, menuButton)">Método</a></li>
+    <li><a routerLink="/" fragment="consultas" [class.active]="currentPortfolioItem('consultas')" [attr.aria-current]="currentPortfolioItem('consultas')" (click)="closeMenu($event, menuButton)">Consultas</a></li>
     <li><a routerLink="/loja" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Loja</a></li>
-    <li><a routerLink="/consultas" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Consultas</a></li>
-    <li><a routerLink="/servicos" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Serviços</a></li>
-    <li><a routerLink="/formacao" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu($event, menuButton)">Formação</a></li>
     <li class="social-links">
       <a target="_blank" href="https://www.instagram.com/dra.adelitaduanra/" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -29,5 +29,6 @@
 </nav>
 
 <main>
+  <app-dna-background />
   <router-outlet />
 </main>

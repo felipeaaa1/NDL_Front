@@ -82,6 +82,9 @@ nav a.active:focus-visible {
 }
 
 main {
+  position: relative;
+  isolation: isolate;
+  --dna-sidebar: 16rem;
   min-width: 0;
   padding: 2rem;
   background-color: #f5f0e5;
@@ -128,6 +131,7 @@ nav button:focus-visible {
   }
 
   main {
+    --dna-sidebar: 0px;
     padding: 1.5rem;
   }
 

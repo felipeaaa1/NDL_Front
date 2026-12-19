@@ -1,2 +1,20 @@
-<h2>Serviços</h2>
-<p>O conteúdo está em construção.</p>
+<article class="portfolio-page">
+  <p class="eyebrow">Atendimento farmacêutico</p>
+  @if (embedded()) {
+    <h2 class="portfolio-page__title">Serviços</h2>
+  } @else {
+    <h1 class="portfolio-page__title">Serviços</h1>
+  }
+  <p class="portfolio-page__intro">Atendimentos individualizados em duas modalidades.</p>
+  <div class="portfolio-page__grid">
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Presencial</h3> } @else { <h2>Presencial</h2> }
+      <p>Atendimento em Fortaleza.</p>
+    </section>
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Remoto</h3> } @else { <h2>Remoto</h2> }
+      <p>Atendimento a distância.</p>
+    </section>
+  </div>
+  <p class="portfolio-page__intro">Detalhes dos serviços e valores estão em definição.</p>
+</article>

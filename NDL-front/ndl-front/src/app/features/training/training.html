@@ -1,2 +1,19 @@
-<h2>Formação</h2>
-<p>Conteúdo em construção.</p>
+<article class="portfolio-page">
+  <p class="eyebrow">Trajetória profissional</p>
+  @if (embedded()) {
+    <h2 class="portfolio-page__title">Formação</h2>
+  } @else {
+    <h1 class="portfolio-page__title">Formação</h1>
+  }
+  <p class="portfolio-page__intro">Conheça a formação de Adelita Duanra Arnaud.</p>
+  <div class="portfolio-page__grid">
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Ciências Farmacêuticas</h3> } @else { <h2>Ciências Farmacêuticas</h2> }
+      <p>Formação na área farmacêutica.</p>
+    </section>
+    <section class="portfolio-page__card">
+      @if (embedded()) { <h3>Imunologia Básica e Aplicada</h3> } @else { <h2>Imunologia Básica e Aplicada</h2> }
+      <p>Mestrado em Imunologia Básica e Aplicada.</p>
+    </section>
+  </div>
+</article>
