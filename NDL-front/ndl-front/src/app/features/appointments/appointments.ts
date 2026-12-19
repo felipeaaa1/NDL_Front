@@ -1,4 +1,6 @@
-import { Component, input, signal } from '@angular/core';
+import {
+  afterNextRender, AfterRenderRef, Component, ElementRef, HostListener, inject, Injector, input, signal, viewChild,
+} from '@angular/core';
 
 @Component({
   selector: 'app-appointments',
@@ -9,6 +11,10 @@ import { Component, input, signal } from '@angular/core';
 export class Appointments {
   embedded = input(false);
 
+  private readonly injector = inject(Injector);
+  private readonly timesGroup = viewChild<ElementRef<HTMLElement>>('timesGroup');
+  private hasSelectedDay = false;
+  private pendingTimeScroll?: AfterRenderRef;
   private readonly today = new Date();
   readonly month = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
     .format(this.today);
@@ -22,11 +28,33 @@ export class Appointments {
     this.selectedDay.set(day);
     this.selectedTime.set('');
     this.status.set('');
+
+    if (!this.hasSelectedDay) {
+      this.hasSelectedDay = true;
+      this.pendingTimeScroll = afterNextRender({
+        write: () => {
+          this.pendingTimeScroll = undefined;
+          this.timesGroup()?.nativeElement.scrollIntoView({
+            behavior: 'instant', block: 'start', inline: 'nearest',
+          });
+        },
+      }, { injector: this.injector });
+    } else {
+      this.cancelTimeScroll();
+    }
   }
 
   selectTime(time: string) {
+    this.cancelTimeScroll();
     this.selectedTime.set(time);
     this.status.set('');
+  }
+
+  @HostListener('document:pointerdown')
+  @HostListener('document:keydown')
+  cancelTimeScroll() {
+    this.pendingTimeScroll?.destroy();
+    this.pendingTimeScroll = undefined;
   }
 
   request() {
@@ -34,7 +62,7 @@ export class Appointments {
       this.status.set('Selecione uma data e um horário demonstrativos.');
       return;
     }
-    this.status.set(`Solicitação simulada para ${this.selectedDay()} de ${this.month}, às ${this.selectedTime()}. Serviço em desenvolvimento, favor entrar em contato via whatsapp.`);
+    this.status.set('Funcionalidade em construção. Por favor, entre em contato pelo WhatsApp.');  
   }
 
   private createWeeks(): (number | null)[][] {

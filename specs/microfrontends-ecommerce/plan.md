@@ -50,9 +50,10 @@ Browser
   alterada.
 - **Microfrontend da loja:** é responsável pelo catálogo e carrinho de
   demonstração; sua independência exige builds e carregamento runtime reais.
-- **Área de consultas:** apresenta calendário e coleta uma solicitação. O
-  protótipo não confirma a reserva; o backend será autoridade de disponibilidade
-  e concorrência quando existir.
+- **Área de consultas:** apresenta calendário e horários demonstrativos. No
+  protótipo, o botão apenas informa que a funcionalidade está em construção e
+  orienta contato pelo WhatsApp; não coleta nem envia uma solicitação. O backend
+  será autoridade de disponibilidade e concorrência quando existir.
 - **Pagamento:** o serviço NDL externo é uma dependência futura, não uma
   integração confirmada. A taxa de 30% não pode ser calculada até a definição
   do preço.
@@ -81,7 +82,9 @@ pelo estudante. A escolha e a revisão da fronteira cabem a Wilson.
 
 O portfólio agora inclui Consultas na rolagem contínua; Loja continua em rota
 própria. As rotas individuais foram preservadas. O calendário usa datas do mês
-atual e horários explicitamente demonstrativos, sem enviar solicitações.
+atual e horários explicitamente demonstrativos. O botão mostra uma mensagem de
+funcionalidade em construção com ou sem seleção, sem enviar dados, reservar ou
+abrir o WhatsApp; seleção de data/horário permanece disponível.
 Por decisão posterior do usuário (opção 3), o fundo de gradientes foi removido.
 As seções agora usam fade simples de 600ms ao entrar no viewport, uma vez por
 montagem, com Intersection Observer. Sem suporte ou com movimento reduzido,
@@ -129,8 +132,9 @@ MFE-08 Revisão final, testes e acessibilidade
 - **MFE-05:** mantém o shell navegável se o artefato remoto falhar.
 - **MFE-06:** usa catálogo fictício e finalização simulada. Não integra ou
   simula sucesso de pagamento real.
-- **MFE-07:** usa horários demonstrativos e ação de solicitação. Não afirma
-  reserva confirmada nem tenta resolver concorrência no frontend.
+- **MFE-07:** usa horários demonstrativos; a ação mostra apenas uma mensagem de
+  funcionalidade em construção, sem enviar solicitação, abrir WhatsApp ou
+  reservar. Não tenta resolver concorrência no frontend.
 - **MFE-08:** verifica os fluxos e diferencia demonstrações de integrações
   pendentes.
 
@@ -144,8 +148,9 @@ MFE-08 Revisão final, testes e acessibilidade
   placeholders.
 - Testar carregamento remoto resolvido e falho, estados de catálogo, carrinho
   e simulação de finalização sem pagamento.
-- Testar seleção de data/horário, envio da solicitação e tratamento demonstrativo
-  de indisponibilidade; não testar concorrência real sem backend.
+- Testar seleção de data/horário, a mensagem do botão com e sem seleção e o
+  reinício da seleção; não testar envio, disponibilidade ou concorrência sem
+  backend.
 - Rodar `npm test -- --watch=false` e `npm run build` no diretório da aplicação
   quando o estudante implementar, reportando resultados reais. Não instalar
   dependências como parte do planejamento.
@@ -162,7 +167,8 @@ MFE-08 Revisão final, testes e acessibilidade
 - No fluxo da loja, conferir carrinho e total demonstrativo; não declarar
   pagamento realizado.
 - No calendário, conferir escolha de horário e texto “Solicitar agendamento”.
-  Sem integração, confirmar que a resposta indica simulação e não reserva real.
+  Confirmar a mensagem de funcionalidade em construção com e sem seleção e que
+  o clique não envia dados, reserva horário nem abre o WhatsApp.
 - Antes de produção, validar com responsáveis os contratos de agenda e
   pagamento, preço, disponibilidade e comportamento em conflito.
 

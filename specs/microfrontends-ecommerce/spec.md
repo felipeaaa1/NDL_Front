@@ -85,7 +85,11 @@ Construir, de forma incremental, uma experiência em que:
   com datas e horários disponíveis. A origem dos horários no protótipo é
   demonstrativa; não existe serviço de agenda confirmado.
 - No protótipo atual, Consultas integra a rolagem do portfólio, mantendo a
-  rota individual. A solicitação é simulada localmente, sem envio.
+  rota individual. O botão de solicitação apenas exibe uma mensagem de
+  funcionalidade em construção orientando o contato pelo WhatsApp.
+- O clique não envia dados, cria solicitação ou reserva, nem abre o WhatsApp
+  automaticamente. O calendário e a seleção de data/horário continuam
+  demonstrativos.
 - A ação do usuário é **Solicitar agendamento**. A interface não declara uma
   consulta confirmada somente porque um horário foi selecionado ou enviado.
 - Em uso real, o backend é responsável por validar disponibilidade e solicitações
@@ -94,8 +98,9 @@ Construir, de forma incremental, uma experiência em que:
   da consulta está **pendente**; não calcular nem exibir um montante até que
   seja definido. Sequência de reserva e pagamento depende dos contratos dos
   serviços de backend/pagamento ainda não confirmados.
-- No protótipo sem backend, simular a solicitação com uma mensagem explícita de
-  demonstração, sem criar reserva real nem solicitar pagamento.
+- No protótipo sem backend, o botão apresenta a mensagem de funcionalidade em
+  construção independentemente de haver data/horário selecionados. Não simula
+  uma solicitação, não cria reserva nem solicita pagamento.
 
 ### Navegação, responsividade e estados
 
@@ -154,8 +159,8 @@ Construir, de forma incremental, uma experiência em que:
   nem confirmação sem retorno de um backend.
 - A taxa de 30% é registrada como regra, mas seu cálculo permanece desabilitado
   enquanto o preço estiver pendente.
-- A interface diferencia solicitação enviada, solicitação indisponível e
-  simulação local, quando esses estados forem aplicáveis.
+- O botão de consulta exibe a mensagem informativa tanto sem seleção quanto
+  após selecionar data/horário; nenhum dos casos envia ou reserva dados.
 
 ### Acessibilidade e confiança
 

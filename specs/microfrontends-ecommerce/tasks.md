@@ -229,21 +229,24 @@ permanece fora desta tarefa e depende de contrato futuro.
 
 ## MFE-07 — Criar calendário e solicitação de consulta
 
-**Status:** protótipo demonstrativo implementado. Permite selecionar data e
-horário e simular solicitação; não envia dados nem cria reserva. Testes
-verificam alinhamento do calendário e reinício da seleção; teclado exercitado
-no navegador. A taxa de 30% é textual, sem cálculo ou cobrança.
+**Status:** calendário demonstrativo implementado; permite selecionar data e
+horário. O botão apenas exibe uma mensagem de funcionalidade em construção,
+com ou sem seleção; não envia dados, cria solicitação/reserva nem abre o
+WhatsApp. Testes cobrem calendário, mensagem e reinício da seleção. A taxa de
+30% é textual, sem cálculo ou cobrança.
 
-**Objetivo:** permitir escolher horários demonstrativos e enviar uma solicitação
-sem afirmar que o agendamento foi reservado.
+**Objetivo:** permitir escolher horários demonstrativos e comunicar que a
+funcionalidade de solicitação está em construção, sem realizar uma solicitação
+ou afirmar que o agendamento foi reservado.
 
 **Passos orientados:**
 
 1. Criar uma área separada da loja de produtos, com calendário e horários
    demonstrativos.
-2. Permitir escolher data/horário e usar a ação **Solicitar agendamento**.
-3. Deixar claro que o fluxo local é simulado; sem backend, não cria reserva nem
-   envia pagamento.
+2. Permitir escolher data/horário e usar a ação **Solicitar agendamento** para
+   exibir a mensagem de funcionalidade em construção, mesmo sem seleção.
+3. Não enviar dados, criar solicitação/reserva, abrir WhatsApp automaticamente
+   ou iniciar pagamento.
 4. Registrar a regra dos 30% para confirmar consulta, mas não calcular/exibir
    valor enquanto o preço permanecer pendente.
 5. Documentar que o backend deve validar a disponibilidade e solicitações
@@ -251,11 +254,13 @@ sem afirmar que o agendamento foi reservado.
 6. Planejar a integração com o serviço NDL de pagamento só após confirmar os
    contratos e a ordem entre validação do horário e pagamento.
 
-**Verificação:** testes de seleção de horário e estados simulados; inspeção por
-teclado; build; conferir mensagens que distinguem solicitação de confirmação.
+**Verificação:** testes da mensagem com e sem seleção, seleção de horário e
+reinício ao trocar de data; inspeção por teclado; build; conferir que nenhum
+dado é enviado e nenhuma reserva é criada.
 
-**Aceite:** a interface permite solicitar, sem prometer reserva ou pagamento
-confirmados; conflito real é responsabilidade do backend.
+**Aceite:** a interface mantém o calendário demonstrativo e informa que a
+funcionalidade está em construção; não envia nem reserva dados. Conflito real
+é responsabilidade do backend.
 
 **Dependências:** MFE-02 e MFE-00. Serviço de agenda e preço são pendências e
 não bloqueiam o protótipo demonstrativo.

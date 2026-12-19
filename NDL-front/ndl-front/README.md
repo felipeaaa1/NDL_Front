@@ -64,10 +64,11 @@ npm test -- --watch=false
 npm run build
 ```
 
-O calendário e seus horários são demonstrativos. Solicitar consulta não envia
-dados nem reserva horário. Conteúdo profissional e foto definitiva dependem
-de aprovação antes da publicação; preço da consulta e contratos de backend,
-agenda concorrente e pagamento NDL continuam pendentes.
+O calendário e seus horários são demonstrativos. O botão de solicitação apenas
+exibe um aviso de funcionalidade em construção; não envia dados, reserva horário
+nem abre o WhatsApp. Conteúdo profissional e foto definitiva dependem de
+aprovação antes da publicação; preço da consulta e contratos de backend, agenda
+concorrente e pagamento NDL continuam pendentes.
 
 As seções usam fade simples ao entrar na tela, uma vez por montagem, via
 Intersection Observer. Sem suporte ou com movimento reduzido, o conteúdo
