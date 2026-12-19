@@ -57,7 +57,8 @@ describe('App', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-home figcaption')?.textContent).toContain('aprovação profissional');
+    expect(compiled.querySelector('app-home figcaption')).toBeNull();
+    expect(compiled.querySelector('app-home .portrait img')?.getAttribute('src')).toBe('profile.jpeg');
 
     const formationLink = compiled.querySelector<HTMLAnchorElement>('app-home a[href="/#formacao"]');
     if (!formationLink) throw new Error('Formation link is missing');
@@ -67,7 +68,7 @@ describe('App', () => {
 
     expect(router.url).toBe('/#formacao');
     expect(compiled.querySelector('#formacao app-training')?.textContent).toContain('Imunologia Básica e Aplicada');
-    expect(compiled.querySelector('#servicos app-services')?.textContent).toContain('Detalhes dos serviços e valores estão em definição.');
+    expect(compiled.querySelector('#servicos app-services')?.textContent).toContain('Consulta: R$ 350,00 por 90 minutos.');
     expect(compiled.querySelector('#metodo app-method')?.textContent).toContain('detalhes do método estão em definição');
     expect(compiled.querySelector('#consultas app-appointments table')).not.toBeNull();
 
@@ -78,7 +79,7 @@ describe('App', () => {
     await router.navigateByUrl('/servicos');
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(compiled.querySelector('app-services')?.textContent).toContain('Detalhes dos serviços e valores estão em definição.');
+    expect(compiled.querySelector('app-services')?.textContent).toContain('Consulta: R$ 350,00 por 90 minutos.');
 
     await router.navigateByUrl('/metodo');
     await fixture.whenStable();

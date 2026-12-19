@@ -29,4 +29,14 @@ describe('Home', () => {
     expect(image?.alt).toBe('Adelita Duanra Arnaud, farmacêutica');
   });
 
+  it('shows the updated introduction without a pending photo notice', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.hero .eyebrow')?.textContent).toContain('Saúde Integrativa');
+    expect(element.querySelector('.hero__description')?.textContent)
+      .toContain('Atendimento farmacêutico integrativo individualizado, presencial em Fortaleza-CE e também remoto.');
+    expect(element.querySelector('.portrait figcaption')).toBeNull();
+    expect(element.textContent).not.toContain('Foto pendente de aprovação profissional');
+  });
+
 });

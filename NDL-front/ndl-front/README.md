@@ -64,11 +64,13 @@ npm test -- --watch=false
 npm run build
 ```
 
-O calendário e seus horários são demonstrativos. O botão de solicitação apenas
-exibe um aviso de funcionalidade em construção; não envia dados, reserva horário
-nem abre o WhatsApp. Conteúdo profissional e foto definitiva dependem de
-aprovação antes da publicação; preço da consulta e contratos de backend, agenda
-concorrente e pagamento NDL continuam pendentes.
+O calendário apresenta janelas demonstrativas de duas horas: 10:00–12:00,
+14:00–16:00 e 18:00–20:00. A consulta custa R$ 350,00 e dura 90 minutos.
+A regra informada prevê pagamento inicial não reembolsável de 30% (R$ 105,00).
+O site ainda não cobra, envia solicitação ou reserva horário; o botão não abre
+o WhatsApp. Um backend futuro deve validar disponibilidade e concorrência.
+O conteúdo profissional ainda depende de aprovação antes da publicação, e os
+contratos de backend, agenda concorrente e pagamento NDL continuam pendentes.
 
 As seções usam fade simples ao entrar na tela, uma vez por montagem, via
 Intersection Observer. Sem suporte ou com movimento reduzido, o conteúdo

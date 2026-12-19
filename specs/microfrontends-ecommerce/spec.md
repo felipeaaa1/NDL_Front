@@ -58,7 +58,7 @@ Construir, de forma incremental, uma experiência em que:
   qualificações.
 - A identidade visual proposta e aprovada para o protótipo usa verde-oliva,
   branco e bege, com estilo moderno, elegante e acolhedor.
-- Usar um avatar genérico temporário. A sidebar apresenta ícones de WhatsApp e
+- Usar a foto aprovada pelo usuário. A sidebar apresenta ícones de WhatsApp e
   Instagram como contatos; o usuário informou que testou o WhatsApp e confirmou
   o Instagram. Esses ícones não são links de navegação para a página `/contatos`.
 
@@ -82,8 +82,8 @@ Construir, de forma incremental, uma experiência em que:
 - Oferecer atendimentos farmacêuticos individualizados, presenciais em
   Fortaleza e remotos. Detalhes de serviços específicos permanecem pendentes.
 - A área de consultas é separada da loja de produtos e apresenta um calendário
-  com datas e horários disponíveis. A origem dos horários no protótipo é
-  demonstrativa; não existe serviço de agenda confirmado.
+  com janelas demonstrativas de duas horas: 10:00–12:00, 14:00–16:00 e
+  18:00–20:00. A consulta dura 90 minutos; não existe serviço de agenda confirmado.
 - No protótipo atual, Consultas integra a rolagem do portfólio, mantendo a
   rota individual. O botão de solicitação apenas exibe uma mensagem de
   funcionalidade em construção orientando o contato pelo WhatsApp.
@@ -94,10 +94,9 @@ Construir, de forma incremental, uma experiência em que:
   consulta confirmada somente porque um horário foi selecionado ou enviado.
 - Em uso real, o backend é responsável por validar disponibilidade e solicitações
   simultâneas. O frontend apresenta a resposta, inclusive indisponibilidade.
-- A regra informada é cobrar 30% do valor da consulta para confirmá-la. O valor
-  da consulta está **pendente**; não calcular nem exibir um montante até que
-  seja definido. Sequência de reserva e pagamento depende dos contratos dos
-  serviços de backend/pagamento ainda não confirmados.
+- A consulta custa R$ 350,00. A regra informada prevê pagamento inicial de 30%
+  (R$ 105,00), não reembolsável. Sequência de reserva e pagamento depende dos
+  contratos dos serviços de backend/pagamento ainda não confirmados.
 - No protótipo sem backend, o botão apresenta a mensagem de funcionalidade em
   construção independentemente de haver data/horário selecionados. Não simula
   uma solicitação, não cria reserva nem solicita pagamento.
@@ -137,7 +136,7 @@ Construir, de forma incremental, uma experiência em que:
   derivado do material fornecido, sem credenciais ou serviços inventados.
 - A navegação entre portfólio, consultas e loja funciona por teclado e em
   viewport estreito.
-- O avatar temporário é reconhecível como placeholder. Os ícones de WhatsApp e
+- A foto aprovada é apresentada. Os ícones de WhatsApp e
   Instagram representam os contatos confirmados, não destinos de navegação para
   `/contatos`; nenhum link fictício leva a uma conta de terceiros.
 
@@ -157,8 +156,8 @@ Construir, de forma incremental, uma experiência em que:
   o protótipo e permite selecionar data/horário.
 - O botão e as mensagens usam linguagem de solicitação; não prometem reserva
   nem confirmação sem retorno de um backend.
-- A taxa de 30% é registrada como regra, mas seu cálculo permanece desabilitado
-  enquanto o preço estiver pendente.
+- A regra informa pagamento inicial não reembolsável de 30% (R$ 105,00) para
+  a consulta de R$ 350,00, sem cobrança no site.
 - O botão de consulta exibe a mensagem informativa tanto sem seleção quanto
   após selecionar data/horário; nenhum dos casos envia ou reserva dados.
 
@@ -166,7 +165,7 @@ Construir, de forma incremental, uma experiência em que:
 
 - Estrutura semântica, rótulos, foco visível, ordem de tabulação e mensagens
   perceptíveis são revisados por testes e inspeção manual.
-- Dados profissionais, foto, contato, serviços e conteúdo de saúde precisam de
+- Dados profissionais, contato, serviços e conteúdo de saúde precisam de
   aprovação da profissional antes de publicação.
 - O frontend não é autoridade para disponibilidade de agenda ou pagamento;
   o backend/serviço de pagamento deve validar as operações reais.
@@ -190,13 +189,13 @@ e comportamento de falha antes de adicionar dependências.
 
 ## Decisões abertas e pendências
 
-1. **Pendente:** valor da consulta e se difere entre atendimento presencial e
-   remoto. A regra de 30% não pode ser calculada sem isso.
+1. **Informado:** consulta de R$ 350,00 por 90 minutos e pagamento inicial
+   não reembolsável de 30% (R$ 105,00); não presumir outras condições.
 2. **Pendente:** detalhes/nome de serviços, além da consulta individualizada
    presencial ou remota já descrita no material.
 3. **Pendente:** produtos demonstrativos finais, preços e imagens; qualquer
    conteúdo inicial deve estar marcado como fictício.
-4. **Pendente:** foto aprovada. Os contatos por WhatsApp e Instagram foram
+4. **Informado:** foto aprovada. Os contatos por WhatsApp e Instagram foram
    confirmados pelo usuário; a aprovação do conteúdo profissional antes da
    publicação continua necessária.
 5. **Pendente:** contrato do serviço NDL para pagamento e definição de como a

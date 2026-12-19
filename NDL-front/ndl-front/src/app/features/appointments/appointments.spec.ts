@@ -41,6 +41,11 @@ describe('Appointments', () => {
       expect(days).toHaveLength(29);
       expect(days.at(-1)).toBe('29');
       expect(element.textContent).toContain('Não representam disponibilidade real');
+      expect(element.textContent).toContain('janelas de disponibilidade demonstrativas de duas horas');
+      expect(element.textContent).toContain('A consulta tem duração de 90 minutos.');
+      expect(element.textContent).toContain('Será cobrado 30% do valor da consulta (R$ 105,00), no ato do agendamento, não reembolsável.');
+      expect(element.textContent).toContain('Este site ainda não cobra');
+      expect(element.textContent).toContain('agendamentos somente via Whatsapp por enquanto.');
     } finally {
       vi.useRealTimers();
     }
@@ -83,8 +88,15 @@ describe('Appointments', () => {
     element.querySelector<HTMLButtonElement>('td button')?.click();
     fixture.detectChanges();
     const times = element.querySelectorAll<HTMLButtonElement>('.times button');
-    expect(Array.from(times, time => time.textContent?.trim())).toEqual(['09:00', '14:00', '16:00']);
+    expect(Array.from(times, time => time.textContent?.trim())).toEqual(['10:00–12:00', '14:00–16:00', '18:00–20:00']);
+    expect(element.querySelector('.times')?.getAttribute('aria-label')).toBe('Janelas de disponibilidade demonstrativas');
     expect(Array.from(times, time => time.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false']);
+    for (const time of times) {
+      time.click();
+      fixture.detectChanges();
+      expect(time.getAttribute('aria-pressed')).toBe('true');
+      expect(element.querySelectorAll('.times button[aria-pressed="true"]')).toHaveLength(1);
+    }
     const firstTime = element.querySelector<HTMLButtonElement>('.times button');
     if (!firstTime) throw new Error('Time control is missing');
     firstTime.click();

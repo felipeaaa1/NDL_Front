@@ -7,7 +7,7 @@ Esta é uma trilha de aprendizado, não uma especificação de produção. Consu
 uma etapa pequena por vez. O estudante escreve o código. Guanabara orienta e
 revisa; Carla verifica critérios e evidências.
 
-O MFE-00 está concluído quanto ao escopo do protótipo. Preço, conteúdo final,
+O MFE-00 está concluído quanto ao escopo do protótipo. Conteúdo final,
 contratos de agenda/pagamento e operação de produção permanecem explicitamente
 pendentes.
 
@@ -24,7 +24,8 @@ Aplicação: `NDL-front/ndl-front/`.
   aprendizado; as três tarefas estão pendentes para o estudante.
 
 O conteúdo profissional foi informado pelo usuário, não validado de forma
-independente. A profissional aprova o conteúdo, foto e contatos antes de
+independente. A foto foi aprovada; o conteúdo profissional e os contatos devem
+ser aprovados antes de
 publicação. O pagamento NDL e a disponibilidade de agenda não têm contratos
 confirmados neste plano.
 
@@ -44,8 +45,8 @@ Browser
 
 - **Shell:** mantém o portfólio e a navegação utilizáveis mesmo se a loja remota
   não carregar.
-- **Portfólio:** apresenta conteúdo aprovado e usa avatar provisório identificado
-  como demonstração. A sidebar usa ícones de WhatsApp e Instagram como contatos,
+- **Portfólio:** apresenta a foto aprovada e conteúdo profissional sujeito a
+  aprovação. A sidebar usa ícones de WhatsApp e Instagram como contatos,
   sem link de navegação para `/contatos`; a rota/página existente não deve ser
   alterada.
 - **Microfrontend da loja:** é responsável pelo catálogo e carrinho de
@@ -55,8 +56,8 @@ Browser
   orienta contato pelo WhatsApp; não coleta nem envia uma solicitação. O backend
   será autoridade de disponibilidade e concorrência quando existir.
 - **Pagamento:** o serviço NDL externo é uma dependência futura, não uma
-  integração confirmada. A taxa de 30% não pode ser calculada até a definição
-  do preço.
+  integração confirmada. A consulta custa R$ 350,00 por 90 minutos; a regra
+  informada prevê pagamento inicial não reembolsável de 30% (R$ 105,00).
 
 ### Trade-offs e escolha técnica
 
@@ -82,7 +83,8 @@ pelo estudante. A escolha e a revisão da fronteira cabem a Wilson.
 
 O portfólio agora inclui Consultas na rolagem contínua; Loja continua em rota
 própria. As rotas individuais foram preservadas. O calendário usa datas do mês
-atual e horários explicitamente demonstrativos. O botão mostra uma mensagem de
+atual e janelas demonstrativas de duas horas (10:00–12:00, 14:00–16:00 e
+18:00–20:00), distintas da consulta de 90 minutos. O botão mostra uma mensagem de
 funcionalidade em construção com ou sem seleção, sem enviar dados, reservar ou
 abrir o WhatsApp; seleção de data/horário permanece disponível.
 Por decisão posterior do usuário (opção 3), o fundo de gradientes foi removido.
@@ -122,8 +124,8 @@ MFE-02 Rotas e sidebar acessível
 MFE-08 Revisão final, testes e acessibilidade
 ```
 
-- **MFE-00:** decisões do escopo de protótipo estão registradas. Preço,
-  conteúdo final e integrações reais permanecem pendentes e não bloqueiam
+- **MFE-00:** decisões do escopo de protótipo estão registradas. Conteúdo
+  final e integrações reais permanecem pendentes e não bloqueiam
   demonstrações locais.
 - **MFE-01–03:** desenvolvem fundamentos Angular, shell, navegação e conteúdo
   usando `features/home` e a configuração existente.
@@ -159,7 +161,7 @@ MFE-08 Revisão final, testes e acessibilidade
 
 - Usar somente teclado para navegar pelas páginas; conferir foco, estado ativo,
   nomes acessíveis e menu recolhível no celular.
-- Confirmar que o avatar provisório está identificado e que os ícones de
+- Confirmar que a foto aprovada é apresentada e que os ícones de
   WhatsApp e Instagram representam contatos, não navegação para `/contatos`.
 - Na aba Network, confirmar requisição do artefato remoto separado e provar que
   a loja carrega em runtime, não embutida no bundle do shell.
@@ -178,11 +180,11 @@ MFE-08 Revisão final, testes e acessibilidade
 |---|---|
 | Lazy loading confundido com microfrontend | Exigir builds distintos e evidência de carga runtime |
 | Remote indisponível derruba a experiência | Fallback isolado; shell permanece navegável |
-| Placeholder parece dado real | Identificar o avatar provisório e os dados de catálogo como demonstração; usar os ícones confirmados de WhatsApp e Instagram como contatos |
+| Placeholder parece dado real | Identificar os dados de catálogo como demonstração; usar os ícones confirmados de WhatsApp e Instagram como contatos |
 | Produtos de saúde sugerem indicação clínica | Usar conteúdo fictício; não inventar dose ou alegação terapêutica |
 | Horário demonstrativo parece reservado | Usar “Solicitar agendamento”; não afirmar confirmação sem backend |
 | Solicitações simultâneas | Backend deve validar disponibilidade e reserva; frontend apresenta resultado |
-| Valor da consulta pendente | Não calcular nem exibir a taxa de 30% até receber o preço |
+| Pagamento inicial confundido com cobrança real | Informar a regra de 30% (R$ 105,00), sem cobrar no protótipo |
 | Pagamento NDL presumido como integrado | Tratar como dependência externa; validar contrato antes da integração |
 | Dependência escolhida cedo | Comparar opções e verificar Angular CLI/build antes de recomendar pacote |
 

@@ -5,7 +5,7 @@
   } @else {
     <h1 class="portfolio-page__title">Consultas</h1>
   }
-  <p class="portfolio-page__intro">Calendário e horários demonstrativos para estudo. Não representam disponibilidade real.</p>
+  <p class="portfolio-page__intro">Calendário e janelas de disponibilidade demonstrativas de duas horas para estudo. Não representam disponibilidade real. A consulta tem duração de 90 minutos.</p>
   <div class="calendar">
     <table>
       <caption>{{ month }}</caption>
@@ -37,7 +37,7 @@
     </table>
   </div>
   @if (selectedDay()) {
-    <div #timesGroup class="times" role="group" aria-label="Horários demonstrativos">
+    <div #timesGroup class="times" role="group" aria-label="Janelas de disponibilidade demonstrativas">
       @for (time of times; track time) {
         <button type="button" [attr.aria-pressed]="selectedTime() === time"
           (click)="selectTime(time)">{{ time }}</button>
@@ -46,5 +46,5 @@
   }
   <button class="request" type="button" (click)="request()">Solicitar agendamento</button>
   <p role="status">{{ status() }}</p>
-  <p>A regra comercial informada prevê taxa de 30% para confirmação. O preço está pendente; este protótipo não calcula nem cobra valores. Um backend deverá validar disponibilidade e solicitações simultâneas antes de qualquer reserva real.</p>
+  <p>Será cobrado 30% do valor da consulta (R$ 105,00), no ato do agendamento, não reembolsável. Este site ainda não cobra, agendamentos somente via Whatsapp por enquanto.</p>
 </article>

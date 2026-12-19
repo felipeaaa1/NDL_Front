@@ -22,7 +22,7 @@ export class Appointments {
   readonly selectedDay = signal<number | null>(null);
   readonly selectedTime = signal('');
   readonly status = signal('');
-  readonly times = ['09:00', '14:00', '16:00'];
+  readonly times = ['10:00–12:00', '14:00–16:00', '18:00–20:00'];
 
   selectDay(day: number) {
     this.selectedDay.set(day);

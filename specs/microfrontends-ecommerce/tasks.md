@@ -23,22 +23,21 @@ integração real estão registradas e não são tratadas como decisões confirm
 - A área de consultas é separada, apresenta calendário/horários demonstrativos
   e oferece **Solicitar agendamento**. O backend deverá validar disponibilidade
   e solicitações simultâneas em qualquer uso real.
-- A regra comercial informada é taxa de 30% para confirmar a consulta; o preço
-  está pendente. Não exibir nem calcular o montante até sua definição.
+- A consulta custa R$ 350,00 por 90 minutos. A regra informada prevê pagamento
+  inicial não reembolsável de 30% (R$ 105,00), sem cobrança no protótipo.
 - Pagamento real ficará a cargo de outro serviço no repositório NDL; contrato
   de integração ainda pendente. O protótipo não processa pagamentos.
 - Identidade visual do protótipo: verde-oliva, branco e bege.
-- Usar avatar genérico temporário. Os contatos por WhatsApp e Instagram foram
+- Usar a foto aprovada. Os contatos por WhatsApp e Instagram foram
   confirmados pelo usuário; a aprovação do conteúdo profissional antes da
   publicação continua necessária.
 - Loading somente durante espera real, sem atraso artificial em toda navegação.
 - O microfrontend continua obrigatório como objetivo de aprendizado; tecnologia
   e hospedagem serão avaliadas no spike.
 
-**Pendências:** preço da consulta, detalhes finais de serviços e produtos,
-foto e aprovação do conteúdo profissional, contratos de agenda e pagamento,
-publicação do remote e requisitos de produção. Ver `spec.md`; não inventar
-valores ou integrações.
+**Pendências:** detalhes finais de serviços e produtos, aprovação do conteúdo
+profissional, contratos de agenda e pagamento, publicação do remote e requisitos
+de produção. Ver `spec.md`; não inventar valores ou integrações.
 
 **Aceite:** decisões do protótipo e pendências estão distintas; a proposta
 anterior de multi-loja foi removida dos artefatos.
@@ -109,8 +108,8 @@ assistiva.
 ## MFE-03 — Apresentar o conteúdo profissional
 
 **Status:** implementação do protótipo concluída. O usuário aprovou o visual
-no celular e no computador. Conteúdo e foto definitivos ainda dependem de
-aprovação profissional antes de publicação.
+no celular e no computador. A foto foi aprovada; o conteúdo profissional ainda
+depende de aprovação antes de publicação.
 
 **Objetivo:** estruturar o portfólio com conteúdo aprovado e placeholders
 temporários identificados.
@@ -125,12 +124,11 @@ placeholder.
 2. Usar o nome **Adelita Duanra Arnaud** e a descrição farmacêutica fornecida.
    Não acrescentar o título “Dra.” nem credenciais, serviços ou resultados
    clínicos não confirmados.
-3. Usar avatar genérico temporário e identificá-lo como placeholder. Os ícones
-   de WhatsApp e Instagram são contatos confirmados; não criar links falsos para
-   perfis de terceiros.
+3. Usar a foto aprovada. Os ícones de WhatsApp e Instagram são contatos
+   confirmados; não criar links falsos para perfis de terceiros.
 4. Aplicar a paleta aprovada do protótipo: verde-oliva, branco e bege.
-5. Manter preço e detalhes específicos de serviços como pendências, sem
-   inventá-los.
+5. Informar o preço de R$ 350,00 por 90 minutos; manter detalhes específicos
+   de serviços como pendências, sem inventá-los.
 
 **Verificação:** testes de renderização; revisão do conteúdo comparado com as
 informações fornecidas; inspeção visual; build.
@@ -232,8 +230,8 @@ permanece fora desta tarefa e depende de contrato futuro.
 **Status:** calendário demonstrativo implementado; permite selecionar data e
 horário. O botão apenas exibe uma mensagem de funcionalidade em construção,
 com ou sem seleção; não envia dados, cria solicitação/reserva nem abre o
-WhatsApp. Testes cobrem calendário, mensagem e reinício da seleção. A taxa de
-30% é textual, sem cálculo ou cobrança.
+WhatsApp. Testes cobrem calendário, mensagem e reinício da seleção. A regra de
+pagamento inicial não reembolsável de 30% (R$ 105,00) é textual, sem cobrança.
 
 **Objetivo:** permitir escolher horários demonstrativos e comunicar que a
 funcionalidade de solicitação está em construção, sem realizar uma solicitação
@@ -241,14 +239,15 @@ ou afirmar que o agendamento foi reservado.
 
 **Passos orientados:**
 
-1. Criar uma área separada da loja de produtos, com calendário e horários
-   demonstrativos.
+1. Criar uma área separada da loja de produtos, com calendário e janelas
+   demonstrativas de duas horas (10:00–12:00, 14:00–16:00 e 18:00–20:00),
+   distintas da duração de 90 minutos da consulta.
 2. Permitir escolher data/horário e usar a ação **Solicitar agendamento** para
    exibir a mensagem de funcionalidade em construção, mesmo sem seleção.
 3. Não enviar dados, criar solicitação/reserva, abrir WhatsApp automaticamente
    ou iniciar pagamento.
-4. Registrar a regra dos 30% para confirmar consulta, mas não calcular/exibir
-   valor enquanto o preço permanecer pendente.
+4. Registrar a regra do pagamento inicial não reembolsável de 30% (R$ 105,00)
+   sobre a consulta de R$ 350,00, sem realizar cobrança.
 5. Documentar que o backend deve validar a disponibilidade e solicitações
    simultâneas. O frontend mostra o resultado e não é autoridade da reserva.
 6. Planejar a integração com o serviço NDL de pagamento só após confirmar os
@@ -262,8 +261,8 @@ dado é enviado e nenhuma reserva é criada.
 funcionalidade está em construção; não envia nem reserva dados. Conflito real
 é responsabilidade do backend.
 
-**Dependências:** MFE-02 e MFE-00. Serviço de agenda e preço são pendências e
-não bloqueiam o protótipo demonstrativo.
+**Dependências:** MFE-02 e MFE-00. Serviço de agenda é pendência e não bloqueia
+o protótipo demonstrativo.
 
 ## MFE-08 — Revisar qualidade, acessibilidade e limites de integração
 
